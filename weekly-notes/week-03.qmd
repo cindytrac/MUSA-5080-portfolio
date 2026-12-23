@@ -29,23 +29,23 @@ library(dplyr)
 library(tidycensus)
 
 # pull acs data
-county_data <- get_acs(
-  geography = "county",
-  variables = my_variable,
-  state = my_state,
-  year = 2023,
-  survey = "acs5"
-)
-
-county_data <- county_data %>%
-  mutate(moe_pct = moe / estimate * 100)
-
-county_data <- county_data %>%
-  mutate(reliability = case_when(
-    moe_pct < 5  ~ "High confidence",
-    moe_pct < 10 ~ "Moderate",
-    TRUE         ~ "Low confidence"
-  ))
+# county_data <- get_acs(
+#   geography = "county",
+#   variables = my_variable,
+#   state = my_state,
+#   year = 2023,
+#   survey = "acs5"
+# )
+# 
+# county_data <- county_data %>%
+#   mutate(moe_pct = moe / estimate * 100)
+# 
+# county_data <- county_data %>%
+#   mutate(reliability = case_when(
+#     moe_pct < 5  ~ "High confidence",
+#     moe_pct < 10 ~ "Moderate",
+#     TRUE         ~ "Low confidence"
+#   ))
 ```
 
 ### Using ggplot
@@ -62,23 +62,23 @@ county_data <- county_data %>%
 
     geom\_\*(...)
 
-```{r}
-county_data %>%
-  arrange(desc(moe_pct)) %>%
-  mutate(NAME = str_remove(NAME, " County, New York")) %>%
-  slice_head(n = 15) %>%
-  ggplot(aes(x = reorder(NAME, estimate), y = estimate)) +
-  geom_col(fill = "steelblue") +
-  geom_errorbar(aes(ymin = estimate - moe, ymax = estimate + moe), width = 0.3) +
-  coord_flip() +
-  theme_minimal() +
-  scale_y_continuous(labels = scales::comma) +
-  labs(
-    title = "Counties with the largest margins of error",
-    subtitle = "People below 100% of the poverty level, ACS 2023 5-year estimates",
-    x = NULL,
-    y = "Population below poverty level"
-  )
+```{# {r}
+# county_data %>%
+#   arrange(desc(moe_pct)) %>%
+#   mutate(NAME = str_remove(NAME, " County, New York")) %>%
+#   slice_head(n = 15) %>%
+#   ggplot(aes(x = reorder(NAME, estimate), y = estimate)) +
+#   geom_col(fill = "steelblue") +
+#   geom_errorbar(aes(ymin = estimate - moe, ymax = estimate + moe), width = 0.3) +
+#   coord_flip() +
+#   theme_minimal() +
+#   scale_y_continuous(labels = scales::comma) +
+#   labs(
+#     title = "Counties with the largest margins of error",
+#     subtitle = "People below 100% of the poverty level, ACS 2023 5-year estimates",
+#     x = NULL,
+#     y = "Population below poverty level"
+#   )
 ```
 
 #### aes and geom Functions
