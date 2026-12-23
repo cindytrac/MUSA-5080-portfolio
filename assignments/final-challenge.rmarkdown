@@ -1,0 +1,1363 @@
+---
+title: "Final Challenge - Go Birds, No Swerves!"
+subtitle: "Using a Negative Binomial model to predict traffic crashes on Philadelphia Eagles game days"
+date: 2026-12-11
+format:
+  html:
+    code-fold: show
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+freeze: false
+---
+
+# Executive Summary
+
+**This tool was developed to aid traffic officers, police units, and ambulances in efficiently addressing parts of Philadelphia that need them most on Eagles game days.** Currently, game day traffic help is directed around Lincoln Financial Field and the stadium district. 
+
+**While the number of crashes on Eagles Sundays is slightly lower than any other Sunday, what changes is where the crashes occur.** On game days, a larger share of crashes take place mostly in Northeast and one part Southwest Philadelphia near the stadium. This may suggest that the risk of crashes on game days primarily comes from people driving to and from bars, watch parties at friends and families’ homes, not from fans going to and from the stadium. 
+
+The tool divides the city into small areas (hexagons) about half a mile across and estimates how many crashes to expect in each one on game day. The tool will use information the city can put in, the time of day, the weather forecast, the distance from the stadium, how many liquor licenses there are in the area, and proximity to the High Injury Network. The tool was tested using historical crash data from game days from 2011 to 2024. 
+
+**Neighborhoods in the Northeast may benefit the most,** since the current stadium focused traffic plan (\$30 million project to improve ramps and signage in South Philadelphia near the stadium) does not address North Philadelphia. This tool is a cheap and easy way to ensure all parts of Philadelphia are being served based on need. 
+
+**The main concern is that neighborhoods with more bars could see more police attention.** To prevent issues that may occur with heavily policed areas, implementing speed traps, street safety measures, and sobriety checkpoints could ensure people who are driving safely are not inconvenienced as much. 
+
+**The biggest limitation in the tool is the data behind it.** Public city crash records do not always list all the information this tool needs, like time of day or exact date, requiring the team to filter out data without that information. However, in collaboration with Pennsylvania Department of Transportation and local police units more accurate unreleased data could be used in the tool.  
+
+# Problem Statement: Crashes after football games
+
+Philadelphia Eagles fans often have a reputation for being rowdy and a little bit crazy. Beyond their home at the Linc, Eagles games bring crowds, celebrations, and drinking onto Philadelphia's streets.
+
+**We want to see where and when (or if) crash risk spikes on game days.** After a big game, win or lose, fans have been known to fill the streets of Philly. Some of them may end in crashes. A heightened level of adrenaline and emotion from the game may impair drivers as they get to their destination.
+
+**How?** We'll be comparing Philly crash counts on Eagles game days with comparable non-game days, by location and time. For a game day, we'll look at anytime before kick-off, during the game (kick-off + 3 hours), and after the game is over. We'll account for other factors that may affect crash risk: day of week, time of day, weather, traffic volume, and other major events.
+
+Philadelphia has joined the **Vision Zero** initiative to eliminate traffic deaths and serious injuries, so knowing where and when game days raise crash risk is directly useful to the city. With this knowledge, the city will be able to determine better resource allocation on game days.
+
+# How can modeling help?
+
+Earlier work predicts traffic congestion after big sporting events ([ArcGIS StoryMap](https://storymaps.arcgis.com/stories/3bf6d7127eac44ef9535fa49c4b6f814)). We focus on crashes instead, with special attention to major routes serving the Linc (Broad Street, Pattison Avenue, Packer Avenue, I-95 and I-76) ([Philly Injury Law](https://philly-injury-law.com/blog/do-eagles-game-days-lead-to-more-philadelphia-crashes/)).
+
+The output is a model that predicts crashes per 0.5mi hexagonal grid cell on game days, added up to the city's 65 Police Service Areas (PSAs) so it can be used for game-day deployment of traffic, signal, and EMS resources.
+
+## Pipeline
+
+| Step | Action                                  |
+|------|-----------------------------------------|
+| 1    | Pull data                               |
+| 2    | Extract Eagles game days vs normal days |
+| 3    | Compare Eagle game days vs normal days  |
+| 4    | LISA hotspots                           |
+| 5    | Check relevance of Poisson distribution |
+| 6    | Fit poisson/negative binomial           |
+
+# Setting Up Environment
+
+```{r}
+library(sf); library(dplyr); library(purrr); library(jsonlite); library(tidyverse)
+```
+
+# 1. Retrieving Crash Data - Carto SQL and ArcGIS API
+
+Crash data is extracted for all the available years below and rows are binded together:
+
+- 2020-2024
+- 2018-2022
+- 2007-2017 (the table actually only starts in 2011)
+
+The overlapping years were removed.
+
+```{r}
+# CARTO FOR 2007-2017
+carto_get <- function(sql) {
+  read_csv(paste0("https://phl.carto.com/api/v2/sql?format=csv&q=", URLencode(sql)),
+           show_col_types = FALSE)
+}
+
+c07 <- carto_get("
+  SELECT crn, crash_year, crash_month, day_of_week, hour_of_day, time_of_day,
+         dec_lat, dec_long, district, max_severity_level, fatal_count, tot_inj_count,
+         person_count, vehicle_count, ped_count, bicycle_count,
+         illumination, weather, road_condition, collision_type
+  FROM crash_data_collision_crash_2007_2017
+  WHERE crash_year BETWEEN 2007 AND 2017") %>%
+  rename(weather1 = weather)
+
+# DEFINE ARCGIS HELPER
+arc_get <- function(service, fields, where = "1=1", page = 2000) {
+  q <- paste0("https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/",
+              service, "/FeatureServer/0/query")
+  w <- URLencode(where, reserved = TRUE)
+  n <- fromJSON(paste0(q, "?where=", w, "&returnCountOnly=true&f=json"))$count
+  map_dfr(seq(0, n - 1, by = page), function(off) {
+    fromJSON(paste0(q, "?where=", w, "&outFields=", paste(fields, collapse = ","),
+                    "&resultOffset=", off, "&resultRecordCount=", page,
+                    "&returnGeometry=false&f=json"))$features$attributes
+  })
+}
+
+# 2018-2019 DATA FROM 2018-2022 FILE 
+c18 <- arc_get("collision_crash_2018_2022",
+               c("crn","crash_year","crash_mont","day_of_wee","hour_of_da","time_of_da",
+                 "dec_lat","dec_long","district","max_severi","fatal_coun","tot_inj_co",
+                 "person_cou","vehicle_co","ped_count","bicycle_co",
+                 "illuminati","weather1","road_condi","collision_",
+                 "alcohol_re","pedestrian","bicycle","fatal_or_s"),
+               where = "crash_year IN (2018, 2019)") %>%
+  rename(crash_month = crash_mont, day_of_week = day_of_wee, hour_of_day = hour_of_da,
+         time_of_day = time_of_da, max_severity_level = max_severi,
+         fatal_count = fatal_coun, tot_inj_count = tot_inj_co, person_count = person_cou,
+         vehicle_count = vehicle_co, bicycle_count = bicycle_co, illumination = illuminati,
+         road_condition = road_condi, collision_type = collision_,
+         alcohol_related = alcohol_re, fatal_or_susp_serious_inj = fatal_or_s)
+
+# 2020-2024 DATA
+c20 <- arc_get("collision_crash_2020_2024",
+               c("crn","crash_year","crash_month","day_of_week","hour_of_day","time_of_day",
+                 "dec_latitude","dec_longitude","district","max_severity_level","fatal_count",
+                 "tot_inj_count","person_count","vehicle_count","ped_count","bicycle_count",
+                 "illumination","weather1","road_condition","collision_type",
+                 "alcohol_related","pedestrian","bicycle","fatal_or_susp_serious_inj")) %>%
+  rename(dec_lat = dec_latitude, dec_long = dec_longitude)
+
+# BIND + CLEAN
+crashes <- bind_rows(
+  mutate(c07, across(everything(), as.character)),
+  mutate(c18, across(everything(), as.character)),
+  mutate(c20, across(everything(), as.character))) %>%
+  type_convert() %>%
+  distinct(crn, .keep_all = TRUE) %>%
+  filter(!is.na(dec_lat), !is.na(dec_long)) %>%
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326, remove = FALSE)
+
+count(st_drop_geometry(crashes), crash_year)   # check each year is there once
+
+# SAVE AS CSV
+crashes |> 
+  st_drop_geometry() |>               # lat/long are already kept as columns
+  write_csv("philly_crashes_2007_2024.csv")
+```
+
+RE-OPEN CSV
+
+```{r}
+crashes <- read_csv("philly_crashes_2007_2024.csv")
+```
+
+The collision type can be viewed here: <https://gis.penndot.pa.gov/gishub/crashZip/Crash_Data_Dictionary_2026.pdf>
+
+- 0 – Non-collision
+
+- 1 – Rear-end
+
+- 2 – Head-on
+
+- 3 – Backing
+
+- 4 – Angle
+
+- 5 – Sideswipe (same dir.)
+
+- 6 – Sideswipe (Opposite dir.)
+
+- 7 – Hit Fixed Object
+
+- 8 – Hit Non-Motorist
+
+- 9 – Other/Unknown (Expired)
+
+- 98 – Other
+
+- 99 - Unknown
+
+# 2. Extract Eagles Game Days vs. Normal Days
+
+The Eagles schedule was loaded using the package `nflreadr.`
+
+- Game data with attendance is downloaded from:
+  - <https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv>
+  - Tiny Tuesday's NFL attendance data, scraped from Pro Football Reference: <https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-04/attendance.csv>
+
+**PennDOT hides specific crash dates. They only provide the day of the week and month that a crash happens in a certain year. We estimate whether the crash date was a game day by:**
+
+1.  Extracting the calendar to list every date with its year, month and weekday. Game dates are flagged.
+2.  From the crash year, month, and weekday, the share of game dates is calculated as `date_status`
+
+- `flag_certain` is when the `share = 1`. This meane every possible date that the crash happened on was a game day.
+
+- `flag_ambiguous_mixed_cell` is when share is between 0 and 1. We cannot tell whether the crash that month was on a game day.
+
+```{r}
+crashes <- crashes |>
+  sf::st_drop_geometry() |>          # leave geometry out of the CSV (re-join on crn later)
+  mutate(
+    crash_year  = as.integer(crash_year),
+    crash_month = as.integer(crash_month),
+    day_of_week = as.integer(day_of_week)
+  )
+
+# EAGLES GAMES EXTRACT DATE
+
+library(nflreadr)
+
+#games <- readr::read_csv("/Users/cindy/Documents/GitHub/MUSA-5080-portfolio/data/eagles_games_2007_2024_factors.csv", show_col_types = FALSE)
+
+games <- readr::read_csv("data/eagles_games_2007_2024_factors.csv", show_col_types = FALSE)
+
+FILL_ATTENDANCE <- FALSE
+
+if (FILL_ATTENDANCE) {
+  sched <- nflreadr::load_schedules(2006:2024) |> select(game_id, pfr)
+  get_pfr_attendance <- function(pfr_id) {
+    Sys.sleep(4)
+    url  <- paste0("https://www.pro-football-reference.com/boxscores/", pfr_id, ".htm")
+    html <- tryCatch(paste(readLines(url, warn = FALSE), collapse = " "),
+                     error = function(e) NA_character_)
+    if (is.na(html)) return(NA_integer_)
+    hit <- regmatches(html, regexpr("Attendance</strong>:\\s*[0-9,]+", html))
+    if (length(hit) == 0) return(NA_integer_)
+    as.integer(gsub("[^0-9]", "", hit))
+  }
+  todo <- games |> filter(is.na(attendance)) |> left_join(sched, by = "game_id")
+  todo$attendance_pfr <- vapply(todo$pfr, get_pfr_attendance, integer(1))
+  games <- games |>
+    left_join(select(todo, game_id, attendance_pfr), by = "game_id") |>
+    mutate(attendance_source = if_else(is.na(attendance) & !is.na(attendance_pfr),
+                                       "pfr_boxscore", attendance_source),
+           attendance = coalesce(attendance, attendance_pfr)) |>
+    select(-attendance_pfr)
+  write_csv(games, "data/eagles_games_2007_2024_factors.csv")
+}
+
+# EXTRACT DATE
+
+calendar <- tibble(date = seq(as.Date("2007-01-01"), as.Date("2024-12-31"), by = "day")) |>
+  mutate(crash_year  = year(date),
+         crash_month = month(date),
+         day_of_week = wday(date, week_start = 7)) |>     # 1 = Sunday
+  left_join(select(games, -crash_year, -crash_month, -day_of_week),
+            by = c("date" = "game_date")) |>
+  mutate(is_game = !is.na(game_id))
+
+# Summarize game factor per cell
+# Counts are "number of dates in the cell with X"; dividing by n_dates gives
+# shares. Means are over the game dates in the cell (NA if no games).
+cell_factors <- calendar |>
+  group_by(crash_year, crash_month, day_of_week) |>
+  summarise(
+    n_dates             = n(),
+    n_game_dates        = sum(is_game),
+    n_home              = sum(home_away == "home",    na.rm = TRUE),
+    n_away              = sum(home_away == "away",    na.rm = TRUE),
+    n_playoff           = sum(playoff == 1,           na.rm = TRUE),
+    n_primetime         = sum(primetime == 1,         na.rm = TRUE),
+    n_rival_dal         = sum(rival_dal == 1,         na.rm = TRUE),
+    n_div_game          = sum(div_game == 1,          na.rm = TRUE),
+    n_wins              = sum(result == "W",          na.rm = TRUE),
+    n_losses            = sum(result == "L",          na.rm = TRUE),
+    n_super_bowl        = sum(super_bowl == 1,        na.rm = TRUE),
+    mean_attendance     = if (any(is_game)) mean(attendance, na.rm = TRUE) else NA_real_,
+    mean_margin         = if (any(is_game)) mean(margin,     na.rm = TRUE) else NA_real_,
+    mean_eagles_spread  = if (any(is_game)) mean(eagles_spread, na.rm = TRUE) else NA_real_,
+    mean_kickoff_hour   = if (any(is_game)) mean(kickoff_hour,  na.rm = TRUE) else NA_real_,
+    game_dates          = paste(date[is_game], collapse = ";"),
+    opponents           = paste(opponent[is_game], collapse = ";"),
+    .groups = "drop"
+  ) |>
+  mutate(
+    across(c(mean_attendance, mean_margin, mean_eagles_spread, mean_kickoff_hour),
+           ~ if_else(is.nan(.x), NA_real_, .x)),
+    eagles_game_share        = n_game_dates / n_dates,
+    home_game_share          = n_home / n_dates,
+    eagles_game_day          = case_when(eagles_game_share == 1 ~ 1L,
+                                         eagles_game_share == 0 ~ 0L,
+                                         TRUE ~ NA_integer_),
+    eagles_game_day_majority = as.integer(eagles_game_share >= 0.5),
+    covid_2020               = as.integer(crash_year == 2020)
+  )
+
+write_csv(cell_factors, "eagles_cell_factors_year_month_dow.csv")
+```
+
+Join to every crash.
+
+```{r}
+crashes <- crashes |>
+  sf::st_drop_geometry() |>          # leave geometry out of the CSV (re-join on crn later)
+  mutate(
+    crash_year  = as.integer(crash_year),
+    crash_month = as.integer(crash_month),
+    day_of_week = as.integer(day_of_week)
+  )
+
+
+# EAGLES GAMES EXTRACT DATE
+
+library(nflreadr)
+
+games <- read_csv("data/eagles_games_2007_2024_factors.csv", show_col_types = FALSE)
+
+FILL_ATTENDANCE <- FALSE
+
+if (FILL_ATTENDANCE) {
+  sched <- nflreadr::load_schedules(2006:2024) |> select(game_id, pfr)
+  get_pfr_attendance <- function(pfr_id) {
+    Sys.sleep(4)
+    url  <- paste0("https://www.pro-football-reference.com/boxscores/", pfr_id, ".htm")
+    html <- tryCatch(paste(readLines(url, warn = FALSE), collapse = " "),
+                     error = function(e) NA_character_)
+    if (is.na(html)) return(NA_integer_)
+    hit <- regmatches(html, regexpr("Attendance</strong>:\\s*[0-9,]+", html))
+    if (length(hit) == 0) return(NA_integer_)
+    as.integer(gsub("[^0-9]", "", hit))
+  }
+  todo <- games |> filter(is.na(attendance)) |> left_join(sched, by = "game_id")
+  todo$attendance_pfr <- vapply(todo$pfr, get_pfr_attendance, integer(1))
+  games <- games |>
+    left_join(select(todo, game_id, attendance_pfr), by = "game_id") |>
+    mutate(attendance_source = if_else(is.na(attendance) & !is.na(attendance_pfr),
+                                       "pfr_boxscore", attendance_source),
+           attendance = coalesce(attendance, attendance_pfr)) |>
+    select(-attendance_pfr)
+  write_csv(games, "data/eagles_games_2007_2024_factors.csv")
+}
+
+# EXTRACT DATE
+
+calendar <- tibble(date = seq(as.Date("2007-01-01"), as.Date("2024-12-31"), by = "day")) |>
+  mutate(crash_year  = year(date),
+         crash_month = month(date),
+         day_of_week = wday(date, week_start = 7)) |>     # 1 = Sunday
+  left_join(select(games, -crash_year, -crash_month, -day_of_week),
+            by = c("date" = "game_date")) |>
+  mutate(is_game = !is.na(game_id))
+
+
+# summarise game factor per cell
+# Counts are "number of dates in the cell with X"; dividing by n_dates gives
+# shares. Means are over the game dates in the cell (NA if no games).
+cell_factors <- calendar |>
+  group_by(crash_year, crash_month, day_of_week) |>
+  summarise(
+    n_dates             = n(),
+    n_game_dates        = sum(is_game),
+    n_home              = sum(home_away == "home",    na.rm = TRUE),
+    n_away              = sum(home_away == "away",    na.rm = TRUE),
+    n_playoff           = sum(playoff == 1,           na.rm = TRUE),
+    n_primetime         = sum(primetime == 1,         na.rm = TRUE),
+    n_rival_dal         = sum(rival_dal == 1,         na.rm = TRUE),
+    n_div_game          = sum(div_game == 1,          na.rm = TRUE),
+    n_wins              = sum(result == "W",          na.rm = TRUE),
+    n_losses            = sum(result == "L",          na.rm = TRUE),
+    n_super_bowl        = sum(super_bowl == 1,        na.rm = TRUE),
+    mean_attendance     = if (any(is_game)) mean(attendance, na.rm = TRUE) else NA_real_,
+    mean_margin         = if (any(is_game)) mean(margin,     na.rm = TRUE) else NA_real_,
+    mean_eagles_spread  = if (any(is_game)) mean(eagles_spread, na.rm = TRUE) else NA_real_,
+    mean_kickoff_hour   = if (any(is_game)) mean(kickoff_hour,  na.rm = TRUE) else NA_real_,
+    game_dates          = paste(date[is_game], collapse = ";"),
+    opponents           = paste(opponent[is_game], collapse = ";"),
+    .groups = "drop"
+  ) |>
+  mutate(
+    across(c(mean_attendance, mean_margin, mean_eagles_spread, mean_kickoff_hour),
+           ~ if_else(is.nan(.x), NA_real_, .x)),
+    eagles_game_share        = n_game_dates / n_dates,
+    home_game_share          = n_home / n_dates,
+    eagles_game_day          = case_when(eagles_game_share == 1 ~ 1L,
+                                         eagles_game_share == 0 ~ 0L,
+                                         TRUE ~ NA_integer_),
+    eagles_game_day_majority = as.integer(eagles_game_share >= 0.5),
+    covid_2020               = as.integer(crash_year == 2020)
+  )
+
+write_csv(cell_factors, "eagles_cell_factors_year_month_dow.csv")
+```
+
+## Join to every crash
+
+```{r}
+stopifnot(exists("crashes"))
+n_before <- nrow(crashes)
+
+crashes_games <- crashes |>
+  sf::st_drop_geometry() |>
+  mutate(across(c(crash_year, crash_month, day_of_week), as.integer)) |>
+  left_join(cell_factors, by = c("crash_year", "crash_month", "day_of_week")) |>
+  mutate(date_status = case_when(
+    is.na(crash_year) | is.na(crash_month) | is.na(day_of_week) ~ "missing_month_or_weekday",
+    is.na(n_dates)                                              ~ "unknown_code (e.g. weekday 9)",
+    eagles_game_share %in% c(0, 1)                              ~ "flag_certain",
+    TRUE                                                        ~ "flag_ambiguous_mixed_cell"))
+
+stopifnot(nrow(crashes_games) == n_before)   # every crash kept
+print(count(crashes_games, date_status))
+
+write_csv(crashes_games, "phl_crashes_2007_2024_eagles_factors.csv")
+```
+
+In the above csv, every row is one crash. We will keep only crashes that definitely happened on a game-day (`date_status == 'flag_certain'`)
+
+There are a total of 11 dates that are certainly game-days, resulting in 119,593 cells which is enough for analysis.
+
+# 3. Compare avg crashes for Eagle game days vs normal days
+
+```{r}
+crash_lvl <- crashes_games |>
+  filter(date_status == "flag_certain", crash_year >= 2011) |>   # study period 2011-2024
+  mutate(
+    hour_of_day = suppressWarnings(as.integer(hour_of_day)),
+    hour_of_day = if_else(hour_of_day %in% 0:23, hour_of_day, NA_integer_),
+    game_day    = factor(eagles_game_day, levels = c(0, 1),
+                         labels = c("Non-game day", "Game day")),
+    severe      = as.integer(max_severity_level %in% c(1, 2)),   # killed or suspected serious injury
+    any_injury  = as.integer(tot_inj_count > 0)
+  )
+
+count(crash_lvl, game_day)
+```
+
+There are a total of 687 crashes that happened during the 31 certain game days (2011-2024).
+
+```{r}
+group_rates <- crash_lvl |>
+  count(crash_year, crash_month, day_of_week, n_dates, game_day, name = "crashes") |>
+  mutate(crashes_per_day = crashes / n_dates)
+
+sun <- group_rates |> filter(day_of_week == 1)
+
+sun_means <- sun |>
+  group_by(game_day) |>
+  summarise(groups          = n(),
+            days            = sum(n_dates),
+            avg_per_day     = sum(crashes) / sum(n_dates),
+            sd_per_day      = sd(crashes_per_day),
+            .groups = "drop")
+sun_means
+
+ggplot(sun, aes(crashes_per_day, fill = game_day)) +
+  geom_histogram(position = "identity", alpha = 0.55, bins = 30, colour = "white") +
+  geom_vline(data = sun_means, aes(xintercept = avg_per_day, colour = game_day),
+             linetype = "dashed", linewidth = 1, show.legend = FALSE) +
+  geom_text(data = sun_means,
+            aes(x = avg_per_day, y = Inf, colour = game_day,
+                label = paste0(game_day, "\navg ", round(avg_per_day, 1), "/day")),
+            vjust = 1.3, hjust = -0.05, size = 3.5, show.legend = FALSE) +
+  scale_fill_manual(values  = c("Game day" = "#004C54", "Non-game day" = "#A5ACAF")) +
+  scale_colour_manual(values = c("Game day" = "#004C54", "Non-game day" = "#6E7378")) +
+  labs(title = "Crashes per Sunday: Eagles game days vs non-game days",
+       subtitle = "Each bar counts year-month groups of Sundays, Philadelphia 2011-2024",
+       x = "Average crashes per Sunday in the group", y = "Number of groups", fill = NULL) +
+  theme_minimal() + theme(legend.position = "top")
+```
+
+There are actually less crashes on game days, but the difference is not statistically significant so we can't say game days change the citywide total in either direction.
+
+It would be more important to look where the crashes take place and if there is a difference between game days:
+
+## 3a. Where and when do game days differ?
+
+Citywide, game Sundays have fewer crashes, because people are home watching. The "mayhem" story is local and timed: around the stadium, and after the final whistle. The table splits crashes per Sunday by **time window** and by **distance to Lincoln Financial Field**. The map then asks a fairer question than a city-wide comparison: not "are there more crashes?" but "do crashes move on game days?"
+
+```{r}
+linc <- c(lon = -75.1675, lat = 39.9008)
+
+crash_win <- crash_lvl |>
+  filter(day_of_week == 1, !is.na(hour_of_day)) |>
+  mutate(
+    window = case_when(hour_of_day %in% 9:12  ~ "1 Pre-game (9am-1pm)",
+                       hour_of_day %in% 13:15 ~ "2 During game (1-4pm)",
+                       hour_of_day %in% 16:19 ~ "3 Post-game (4-8pm)",
+                       hour_of_day %in% 20:23 ~ "4 Night (8pm-12am)",
+                       TRUE                   ~ "5 Early morning (12-9am)"),
+    km_to_linc = 6371 * 2 * asin(sqrt(sin((dec_lat - linc["lat"]) * pi / 360)^2 +
+                                        cos(dec_lat * pi / 180) * cos(linc["lat"] * pi / 180) *
+                                        sin((dec_long - linc["lon"]) * pi / 360)^2)),
+    area = if_else(km_to_linc <= 3, "Within 3 km of the Linc", "Rest of city"))
+
+days_by_group <- sun |> group_by(game_day) |> summarise(days = sum(n_dates))
+
+win_rates <- crash_win |>
+  count(game_day, area, window, name = "crashes") |>
+  left_join(days_by_group, by = "game_day") |>
+  mutate(per_day = crashes / days)
+
+win_rates |>
+  select(area, window, game_day, per_day) |>
+  pivot_wider(names_from = game_day, values_from = per_day) |>
+  mutate(pct_change = round(100 * (`Game day` / `Non-game day` - 1), 1))
+```
+
+```{r}
+sun_sf <- crash_lvl |>
+  filter(day_of_week == 1, !is.na(dec_lat), !is.na(dec_long),
+         between(dec_lat, 39.86, 40.14), between(dec_long, -75.29, -74.95)) |>
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326, remove = FALSE) |>
+  st_transform(2272)                                  # PA South, feet
+
+hex <- st_make_grid(sun_sf, cellsize = 6560, square = FALSE) |>   # ~2 km hexagons (game-day crashes are few)
+  st_sf() |>
+  mutate(hex_id = row_number())
+
+hex_counts <- st_join(sun_sf, hex) |>
+  st_drop_geometry() |>
+  count(hex_id, game_day) |>
+  pivot_wider(names_from = game_day, values_from = n, values_fill = 0)
+
+tot_game <- sum(hex_counts$`Game day`)
+tot_non  <- sum(hex_counts$`Non-game day`)
+p0       <- tot_game / (tot_game + tot_non)               # citywide game-day share
+
+hex_lq <- hex |>
+  inner_join(hex_counts, by = "hex_id") |>
+  mutate(total   = `Game day` + `Non-game day`,
+         lq      = ((`Game day` + 0.5) / tot_game) / ((`Non-game day` + 0.5) / tot_non),
+         log2_lq = pmax(pmin(log2(lq), 2), -2),
+         p_value = map2_dbl(`Game day`, total, ~ binom.test(.x, .y, p0)$p.value))
+
+hex_map <- filter(hex_lq, total >= 40)                    # hide hexes with too few crashes
+
+linc_pt <- st_sfc(st_point(c(-75.1675, 39.9008)), crs = 4326) |> st_transform(2272)
+
+
+### add base routes
+library(tigris)
+options(tigris_use_cache = TRUE)
+roads <- tigris::roads("PA", "Philadelphia", year = 2023, progress_bar = FALSE) |>
+  st_transform(2272)
+
+base_roads <- filter(roads, MTFCC %in% c("S1100", "S1200"))   # highways + main arterials
+
+game_routes <- roads |>
+  mutate(route = case_when(
+    str_detect(FULLNAME, "^I- ?95")        ~ "I-95",
+    str_detect(FULLNAME, "^I- ?76")        ~ "I-76",
+    str_detect(FULLNAME, "^[NS] Broad St") ~ "Broad Street",
+    str_detect(FULLNAME, "Pattison Ave")   ~ "Pattison Avenue",
+    str_detect(FULLNAME, "Packer Ave")     ~ "Packer Avenue",
+    str_detect(FULLNAME, "Roosevelt Blvd") ~ "Roosevelt Blvd",
+    TRUE ~ NA_character_)) |>
+  filter(!is.na(route)) |>
+  group_by(route) |>
+  summarise(geometry = st_union(geometry), .groups = "drop")
+
+
+
+# PLOT
+
+city_box <- st_as_sfc(st_bbox(hex_map))
+game_routes <- st_intersection(game_routes, city_box)
+base_roads  <- st_intersection(base_roads, city_box)
+
+route_labels <- game_routes |>
+  mutate(geometry = st_point_on_surface(geometry))
+
+route_cols <- c("I-95" = "#1B1B1B", "I-76" = "#5A5A5A", "Broad Street" = "#E69F00",
+                "Pattison Avenue" = "#009E73", "Packer Avenue" = "#7B3294",
+                "Roosevelt Blvd" = "#0072B2")
+
+ggplot() +
+  geom_sf(data = hex_lq, fill = "grey93", colour = NA) +
+  geom_sf(data = hex_map, aes(fill = log2_lq), colour = "white", linewidth = 0.1, alpha = 0.85) +
+  geom_sf(data = filter(hex_map, p_value < 0.05), fill = NA, colour = "black", linewidth = 0.6) +
+  geom_sf(data = base_roads, colour = "grey55", linewidth = 0.2) +
+  geom_sf(data = game_routes, aes(colour = route), linewidth = 1.1) +
+  geom_sf(data = linc_pt, shape = 8, size = 5, stroke = 1.4) +
+  geom_sf_label(data = route_labels, aes(label = route, colour = route),
+                size = 3, label.size = 0, fill = alpha("white", 0.8), show.legend = FALSE) +
+  scale_fill_gradient2(low = "#3B6FB6", mid = "grey97", high = "#C8102E", midpoint = 0,
+                       limits = c(-2, 2), breaks = -2:2,
+                       labels = c("0.25x", "0.5x", "same", "2x", "4x"),
+                       name = "Share of crashes\non game days\nvs normal Sundays") +
+  scale_colour_manual(values = route_cols, name = "Game-day routes") +
+  labs(title = "Where is game-day crash risk concentrated?",
+       subtitle = "Crash share on Eagles game Sundays vs normal Sundays, with routes to Lincoln Financial Field\nBlack outline = p < 0.05   * = Lincoln Financial Field",
+       caption = "Sundays only, 2011-2024. ~2 km hexagons with 40+ crashes. Roads: US Census TIGER.") +
+  theme_void() +
+  theme(legend.position = "right", plot.title = element_text(face = "bold"))
+```
+
+```{r}
+ggsave("eagles_gameday_routes_map.png", width = 9, height = 9, dpi = 300)
+```
+
+The stadium itself is not the hotspot. The red outlined hexagons are mostly in the Northeast, plus one in Southwest Philly a couple of km west of the Linc. That points to people driving to watch parties, bars and homes, not to the game.
+
+**Adding the game-day routes:**
+
+Broad Street, Pattison Avenue, Packer Avenue, I-95 and I-76 are the main routes into the stadium complex. Roosevelt Boulevard is added because it's the main corridor in the Northeast. Road lines come from the US Census TIGER files through the \`tigris\` package.
+
+# 4. LISA hotspots
+
+We will just use a fishnet (hexagonal) size as 0.5 miles, which results in 756 cells.
+
+```{r}
+philly <- tigris::places("PA", year = 2023, progress_bar = FALSE) |>
+  filter(NAME == "Philadelphia") |>
+  st_transform(2272)
+
+n_days <- as.numeric(as.Date("2024-12-31") - as.Date("2011-01-01")) + 1
+
+crash_pts <- crashes |>
+  filter(!is.na(dec_lat), !is.na(dec_long),
+         between(dec_lat, 39.86, 40.14), between(dec_long, -75.29, -74.95)) |>
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326) |>
+  st_transform(2272)
+
+hex_half <- st_make_grid(philly, cellsize = 0.5 * 5280, square = FALSE) |>
+  st_as_sf() |> st_filter(philly) |>
+  mutate(hex_id = row_number())
+hex_half$n_crashes     <- lengths(st_intersects(hex_half, crash_pts))
+hex_half$crash_per_day <- hex_half$n_crashes / n_days
+```
+
+```{r}
+# extract Certain Sundays only for comparative purposes
+sun <- crashes_games |>
+  filter(day_of_week == 1, !is.na(eagles_game_day)) |>
+  mutate(group = if_else(eagles_game_day == 1, "Eagles game Sundays", "Non-game Sundays"))
+
+# Number of Sundays in each group (used to get a per-day rate)
+days <- sun |>
+  distinct(crash_year, crash_month, group, n_dates) |>
+  group_by(group) |> summarise(n_days = sum(n_dates))
+
+# Crash points
+sun_pts <- sun |>
+  filter(between(dec_lat, 39.86, 40.14), between(dec_long, -75.29, -74.95)) |>
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326) |>
+  st_transform(2272)
+
+# 0.5-mile hexes
+hex_half <- st_make_grid(philly, cellsize = 0.5 * 5280, square = FALSE) |>
+  st_as_sf() |> st_filter(philly) |> mutate(hex_id = row_number())
+
+# Count per hex x group, then per Sunday
+hex_counts <- st_join(sun_pts, hex_half) |>
+  st_drop_geometry() |>
+  count(hex_id, group, name = "n") |>
+  complete(hex_id = hex_half$hex_id, group, fill = list(n = 0)) |>
+  left_join(days, by = "group") |>
+  mutate(per_sunday = n / n_days)
+
+hex_map2 <- left_join(hex_half, hex_counts, by = "hex_id")
+
+# Linc location
+linc <- st_sfc(st_point(c(-75.1675, 39.9008)), crs = 4326) |> st_transform(2272)
+
+ggplot() +
+  geom_sf(data = hex_map2, aes(fill = per_sunday), colour = NA) +
+  geom_sf(data = game_routes, colour = "black", linewidth = 0.5) +
+  geom_sf(data = philly, fill = NA, colour = "grey30", linewidth = 0.3) +
+  geom_sf(data = linc, shape = 8, size = 3, colour = "#004C54", stroke = 1.2) +
+  facet_wrap(~ group) +
+  scale_fill_viridis_c(option = "inferno", direction = -1, trans = "sqrt",
+                       name = "Crashes\nper Sunday") +
+  labs(title = "Sunday crashes: Eagles game days vs. non-game days",
+       subtitle = "0.5-mile hexagons, certain days only, 2011–2024. Black lines = game-day routes, star = the Linc") +
+  theme_void() + theme(strip.text = element_text(face = "bold", size = 12))
+```
+
+Local Moran's I on total Sunday crashes per cell. "High-High" cells are significant hotspots: high-crash cells surrounded by high-crash cells.
+
+```{r}
+# lay fishnet first
+library(spdep)
+
+get_layer <- function(name) {
+  st_read(paste0("https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/",
+                 name, "/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"),
+          quiet = TRUE) |>
+    st_transform(2272)                                     # PA South, feet
+}
+
+phl       <- get_layer("City_Limits") |> st_union() |> st_sf()
+districts <- get_layer("Boundaries_District") |> select(district = dist_numc)
+psa       <- get_layer("Boundaries_PSA") |> select(psa_num, district = dist_numc)
+
+fishnet <- st_sf(geometry = st_make_grid(phl, cellsize = 500, square = TRUE))
+fishnet <- fishnet[phl, ] |> mutate(cell_id = row_number())
+
+# district and PSA for each cell (by its centre; edge cells take the nearest)
+cent <- st_centroid(st_geometry(fishnet))
+fishnet$district <- districts$district[st_nearest_feature(cent, districts)]
+fishnet$psa_num  <- psa$psa_num[st_nearest_feature(cent, psa)]
+
+nrow(fishnet)
+```
+
+**Add crashes to fishnet:** Sundays only, certain game-day and certain non-game-day groups (`crash_lvl`), split into time windows. The exposure is the number of Sundays × hours in the window, so game and non-game rows are comparable.
+
+```{r}
+windows   <- c("Pre-game 9am-1pm", "During 1-4pm", "Post-game 4-8pm", "Other hours")
+win_hours <- tibble(window = windows, hours = c(4, 3, 4, 13))
+
+sun_days <- crash_lvl |>
+  filter(day_of_week == 1) |>
+  distinct(crash_year, crash_month, n_dates, game_day) |>
+  group_by(game_day) |>
+  summarise(days = sum(n_dates), .groups = "drop")
+sun_days
+
+crash_pts <- crash_lvl |>
+  filter(day_of_week == 1, !is.na(hour_of_day), !is.na(dec_lat), !is.na(dec_long)) |>
+  mutate(window = case_when(hour_of_day %in% 9:12  ~ windows[1],
+                            hour_of_day %in% 13:15 ~ windows[2],
+                            hour_of_day %in% 16:19 ~ windows[3],
+                            TRUE                   ~ windows[4])) |>
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326) |>
+  st_transform(2272) |>
+  st_join(select(fishnet, cell_id)) |>
+  filter(!is.na(cell_id))
+
+panel <- expand_grid(cell_id = fishnet$cell_id,
+                     game_day = factor(c("Non-game day", "Game day"),
+                                       levels = c("Non-game day", "Game day")),
+                     window = factor(windows, levels = windows)) |>
+  left_join(crash_pts |> st_drop_geometry() |>
+              count(cell_id, game_day, window, name = "crashes") |>
+              mutate(window = factor(window, levels = windows)),
+            by = c("cell_id", "game_day", "window")) |>
+  mutate(crashes = replace_na(crashes, 0L)) |>
+  left_join(sun_days, by = "game_day") |>
+  left_join(mutate(win_hours, window = factor(window, levels = windows)), by = "window") |>
+  mutate(exposure = days * hours)                         # Sunday-hours observed
+
+# total Sunday crashes per cell (used for the hotspot analysis)
+fishnet <- fishnet |>
+  left_join(panel |> group_by(cell_id) |> summarise(crashes_total = sum(crashes)),
+            by = "cell_id")
+```
+
+```{r}
+nb <- poly2nb(fishnet, queen = TRUE)
+lw <- nb2listw(nb, style = "W", zero.policy = TRUE)
+
+lisa <- localmoran(fishnet$crashes_total, lw, zero.policy = TRUE)
+fishnet <- fishnet |>
+  mutate(local_i   = lisa[, "Ii"],
+         lisa_p    = lisa[, 5],
+         lag_total = lag.listw(lw, crashes_total, zero.policy = TRUE),
+         hotspot   = as.integer(lisa_p < 0.05 & crashes_total > mean(crashes_total) &
+                                  lag_total > mean(crashes_total)))
+
+ggplot() +
+  geom_sf(data = phl, fill = "grey96", colour = "grey60") +
+  geom_sf(data = filter(fishnet, hotspot == 1), fill = "#C8102E", colour = NA) +
+  labs(title = "Sunday crash hotspots (LISA High-High, p < 0.05)",
+       subtitle = "500 ft cells, Philadelphia 2011-2024") +
+  theme_void()
+```
+
+```{r}
+m_tot <- mean(fishnet$crashes_total)
+fishnet <- fishnet |>
+  mutate(lisa_cluster = case_when(
+    lisa_p >= 0.05                              ~ "Not significant",
+    crashes_total >= m_tot & lag_total >= m_tot ~ "High-High (hotspot)",
+    crashes_total <  m_tot & lag_total <  m_tot ~ "Low-Low (coldspot)",
+    crashes_total >= m_tot & lag_total <  m_tot ~ "High-Low (outlier)",
+    TRUE                                        ~ "Low-High (outlier)"),
+    lisa_cluster = factor(lisa_cluster, levels = c("High-High (hotspot)", "Low-Low (coldspot)",
+                                                   "High-Low (outlier)", "Low-High (outlier)",
+                                                   "Not significant")))
+
+count(st_drop_geometry(fishnet), lisa_cluster)
+
+linc_pt <- st_sfc(st_point(c(-75.1675, 39.9008)), crs = 4326) |> st_transform(2272)
+
+ggplot() +
+  geom_sf(data = fishnet, aes(fill = lisa_cluster), colour = NA) +
+  geom_sf(data = phl, fill = NA, colour = "grey30", linewidth = 0.3) +
+  geom_sf(data = linc_pt, shape = 8, size = 4, stroke = 1.2) +
+  scale_fill_manual(values = c("High-High (hotspot)" = "#C8102E", "Low-Low (coldspot)" = "#2C5DA8",
+                               "High-Low (outlier)" = "#F4A6A6", "Low-High (outlier)" = "#9CC3E6",
+                               "Not significant" = "grey92"),
+                    drop = FALSE, name = "LISA cluster") +
+  labs(title = "Local Moran's I: Sunday crash clusters",
+       subtitle = "500 ft cells, Philadelphia 2011-2024, p < 0.05   * = Lincoln Financial Field") +
+  theme_void()
+
+ggsave("lisa_clusters_map.png", width = 8, height = 8, dpi = 300)
+```
+
+# 5. Poisson Distribution
+
+**Predictors**
+
+They are tailored to conditions that PennDOT can use to predict crash locations in each hexagon (within their Police Service Area)
+
+- `dist_linc_mi`: miles from the hexagon centroid to Lincoln Financial Field
+- `___`: Whether the hexagon centroid is within 100ft of a Vision Zero route (binary)
+- `liquor_level`: Number of liquor licenses within 1000ft of the hexagon centroid (OpenStreetMap) (e.g. hotels, liquor store, pub)
+- `hour_of_day`
+- `weather`
+- fixed effects, `districts`
+- game-specific:
+  - `game_status`: before/during/after game
+    - for game_status == after, `game_outcome`: whether the Eagles won or lost
+  - `mean_attendance:` Attendance number for the game
+
+## 5a. Checking Poisson Assumptions
+
+```{r}
+c(mean = mean(fishnet$crashes_total), variance = var(fishnet$crashes_total))
+```
+
+```{r}
+hist(fishnet$crashes_total)
+```
+
+The variance is 3x bigger than the mean, hence there is overdispersion and we should fit a negative binomial regression.
+
+# 6. Negative Binomial Regression
+
+On each fishnet grid, we calculate our predictors.
+
+## 6a. Liquor licenses
+
+No. of liquor licenses within each 0.5mi hexagon
+
+```{r}
+library(knitr)
+licenses <- read.csv("data/PHL_PLCB_geocoded.csv")
+
+licenses_sf <- licenses %>%
+  filter(lat > 39.8, lat < 40.2, lon > -75.35, lon < -74.9) %>%
+  st_as_sf(coords = c("lon", "lat"), crs = 4326) %>%
+  st_transform(2272)
+
+# Liquor licenses inside each 0.5-mile hexagon
+hex_half <- hex_half %>%
+  mutate(liquor_hex   = lengths(st_intersects(hex_half, licenses_sf)),
+         liquor_level = case_when(
+           liquor_hex == 0 ~ "None",
+           liquor_hex < 5  ~ "Few (1-4)",
+           TRUE            ~ "Many (5+)"))
+
+summary(hex_half$liquor_hex)
+
+hex_half$n_crashes <- lengths(st_intersects(hex_half, crash_pts))
+
+summary_liquor <- hex_half %>%
+  st_drop_geometry() %>%
+  group_by(liquor_level) %>%
+  summarize(n_hex        = n(),
+            avg_licenses = mean(liquor_hex),
+            avg_crashes  = mean(n_crashes))
+
+kable(summary_liquor,
+      col.names = c("Licenses in Hexagon", "Number of Hexagons",
+                    "Average Licenses", "Average Crashes per Hexagon"),
+      digits = 1)
+
+hex_half %>%
+  st_drop_geometry() %>%
+  arrange(desc(liquor_hex)) %>%
+  head(10)
+```
+
+## 6b. Near Vision Zero network
+
+A binary output is produced whether the hexagon centroid is within a 100ft to a vision zero network (high injury network), which indicates how risky of an area it is to a crash.
+
+```{r}
+
+hin_2017 <- st_read("data/high_injury_network_2017.shp") %>%
+  st_set_crs(4326) %>%
+  st_transform(2272) %>%
+  filter(!st_is_empty(geometry))
+
+hin_2020 <- st_read("data/high_injury_network_2020.shp") %>%
+  st_set_crs(4326) %>%
+  st_transform(2272) %>%
+  filter(!st_is_empty(geometry))
+
+hex_cent <- st_centroid(hex_half)
+
+# HIN length (ft) inside each hexagon
+hin_len <- function(hex, hin) {
+  inter <- st_intersection(select(hex, hex_id), st_union(hin))
+  inter$len <- as.numeric(st_length(inter))
+  inter %>%
+    st_drop_geometry() %>%
+    group_by(hex_id) %>% summarise(len = sum(len))
+}
+
+hex_half <- hex_half %>%
+  left_join(rename(hin_len(hex_half, hin_2017), hin2017_ft = len), by = "hex_id") %>%
+  left_join(rename(hin_len(hex_half, hin_2020), hin2020_ft = len), by = "hex_id") %>%
+  mutate(
+    hin2017_ft   = coalesce(hin2017_ft, 0),
+    hin2020_ft   = coalesce(hin2020_ft, 0),
+    on_hin2017   = if_else(hin2017_ft > 0, "Yes", "No"),
+    on_hin2020   = if_else(hin2020_ft > 0, "Yes", "No"),
+    dist_hin2020_ft = as.numeric(st_distance(hex_cent,
+                                             hin_2020[st_nearest_feature(hex_cent, hin_2020), ],
+                                             by_element = TRUE)))
+
+table(hex_half$on_hin2020)
+
+hex_half %>%
+  st_drop_geometry() %>%
+  group_by(on_hin2020) %>%
+  summarise(n_hex = n(), avg_crashes = mean(n_crashes), avg_hin_ft = mean(hin2020_ft))
+```
+
+Each row is one hexagon with a specific condition. the same hexagon might appear with different conditions e.g. time of day\
+
+## 6c. Others
+
+columns for
+
+- hour of day (THIS IS REMOVED BECAUSE A QUARTER OF RECORDS HAD NA. VALUES)
+
+- districts
+
+- weather
+
+- dist_linc_mi
+
+and also filter to just game days
+
+```{r}
+# planning district for each hexagon (nearest district to its centroid)
+districts <- st_read(
+  "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Planning_Districts/FeatureServer/0/query?outFields=*&where=1%3D1&f=geojson",
+  quiet = TRUE) %>%
+  st_transform(2272)
+
+hex_cent <- st_centroid(hex_half)
+linc <- st_sfc(st_point(c(-75.1675, 39.9008)), crs = 4326) %>% st_transform(2272)
+
+hex_attr <- hex_cent %>%
+  mutate(district     = districts$dist_name[st_nearest_feature(., districts)],
+         dist_linc_mi = as.numeric(st_distance(., linc)) / 5280) %>%
+  st_drop_geometry() %>%
+  select(hex_id, district, dist_linc_mi)
+
+# weather per game group (game-day temperature and wind from the schedule)
+game_weather <- calendar %>%
+  filter(is_game, day_of_week == 1) %>%
+  group_by(crash_year, crash_month) %>%
+  summarise(mean_temp = mean(temp_f,   na.rm = TRUE),
+            mean_wind = mean(wind_mph, na.rm = TRUE), .groups = "drop") %>%
+  mutate(across(c(mean_temp, mean_wind), ~ if_else(is.nan(.x), NA_real_, .x)))
+
+# certain game Sunday groups
+game_groups <- cell_factors %>%
+  filter(day_of_week == 1, crash_year >= 2011, eagles_game_day == 1) %>%
+  select(crash_year, crash_month, n_dates) %>%
+  left_join(game_weather, by = c("crash_year", "crash_month"))
+
+# game-day crashes per hexagon x group
+game_crashes <- crashes_games %>%
+  filter(day_of_week == 1, eagles_game_day == 1, crash_year >= 2011,
+         between(dec_lat, 39.86, 40.14), between(dec_long, -75.29, -74.95)) %>%
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326) %>%
+  st_transform(2272) %>%
+  st_join(select(hex_half, hex_id)) %>%
+  st_drop_geometry() %>%
+  count(hex_id, crash_year, crash_month, name = "crashes")
+
+# full panel, zeros included
+game_panel <- expand_grid(hex_id = hex_half$hex_id, game_groups) %>%
+  left_join(game_crashes, by = c("hex_id", "crash_year", "crash_month")) %>%
+  mutate(crashes = coalesce(crashes, 0L)) %>%
+  left_join(hex_attr, by = "hex_id") %>%
+  left_join(st_drop_geometry(select(hex_half, hex_id, liquor_hex, hin2020_ft)), by = "hex_id")
+
+glimpse(game_panel)
+nrow(game_panel)           # should be 756 x 7 = 5,292
+sum(game_panel$crashes)    # should be 687
+```
+
+## 6d. Game-related predictors
+
+We will do game_outcomes and game_status, but there is a large number of crashes that do not have the time of crash, which will remove a third of our observations.
+
+We cannot do attendance because 4 out of 7 years do not have the data and COVID had an effect on some of the years.
+
+```{r}
+# time period for each certain game-day crash with a known hour
+gd_time <- crashes_games %>%
+  filter(day_of_week == 1, eagles_game_day == 1, crash_year >= 2011,
+         between(dec_lat, 39.86, 40.14), between(dec_long, -75.29, -74.95)) %>%
+  mutate(hour_of_day = suppressWarnings(as.integer(hour_of_day))) %>%
+  filter(hour_of_day %in% 0:23) %>%
+  mutate(time_period = case_when(
+    hour_of_day <  mean_kickoff_hour     ~ 1,   # before
+    hour_of_day <= mean_kickoff_hour + 3 ~ 2,   # during
+    TRUE                                 ~ 3))  # after
+
+game_crashes_tp <- gd_time %>%
+  st_as_sf(coords = c("dec_long", "dec_lat"), crs = 4326) %>%
+  st_transform(2272) %>%
+  st_join(select(hex_half, hex_id)) %>%
+  st_drop_geometry() %>%
+  count(hex_id, crash_year, crash_month, time_period, name = "crashes")
+
+# panel: every hexagon x game group x period, zeros included
+game_panel_tp <- expand_grid(hex_id = hex_half$hex_id, game_groups, time_period = 1:3) %>%
+  left_join(game_crashes_tp, by = c("hex_id", "crash_year", "crash_month", "time_period")) %>%
+  mutate(crashes = coalesce(crashes, 0L),
+         time_period = factor(time_period, levels = 1:3,
+                              labels = c("Before", "During", "After"))) %>%
+  left_join(hex_attr, by = "hex_id") %>%
+  left_join(st_drop_geometry(select(hex_half, hex_id, liquor_hex, hin2020_ft)), by = "hex_id")
+
+nrow(game_panel_tp)          # 756 x 7 x 3 = 15,876
+sum(game_panel_tp$crashes)   # 338 (crashes with a known hour)
+```
+
+```{r}
+# save
+
+# hexagons alone with their place predictors (smaller, handy for mapping)
+hex_half %>%
+  left_join(hex_attr, by = "hex_id") %>%
+  st_transform(4326) %>%
+  st_write("hexagons_predictors.geojson", delete_dsn = TRUE)
+```
+
+## 6e. Fit Base Negative Binomial Model
+
+First need to mutate hour to calculate when crash occurred on game day.
+
+```{r}
+game_panel_tp <- game_panel_tp %>%
+  dplyr::select(-any_of("mean_kickoff_hour")) %>%
+  left_join(cell_factors %>% filter(day_of_week == 1) %>%
+              dplyr::select(crash_year, crash_month, mean_kickoff_hour),
+            by = c("crash_year", "crash_month")) %>%
+  mutate(period_hours = case_when(time_period == "Before" ~ mean_kickoff_hour,
+                                  time_period == "During" ~ 3,
+                                  TRUE                    ~ 21 - mean_kickoff_hour))
+
+summary(game_panel_tp$period_hours)   # should all be positive, no NAs
+```
+
+```{r}
+# save
+# hexagon panel with geometry
+game_panel_tp_sf <- hex_half %>%
+  dplyr::select(hex_id) %>%
+  left_join(game_panel_tp, by = "hex_id") %>%
+  st_transform(4326)
+
+st_write(game_panel_tp_sf, "game_panel_timeperiod.geojson", delete_dsn = TRUE)
+```
+
+Define cross-validation using Leave One District Out
+
+```{r}
+# define check_na
+check_na <- function(formula, df) {
+  vars <- all.vars(formula)
+  bad <- vars[sapply(vars, function(v) any(is.na(df[[v]])))]
+  if (length(bad) > 0) {
+    stop("These variables have NAs: ", paste(bad, collapse = ", "),
+         ". Fill them or choose another variable (Rule 1).")
+  }
+}
+
+# one fold per game Sunday group
+game_panel_tp <- game_panel_tp %>%
+  mutate(game_grp = paste(crash_year, crash_month, sep = "-"))
+
+# LOGO RMSE: fit on all groups but one, predict the held-out group
+logo_rmse <- function(formula, data, group_col = "game_grp") {
+  df <- if (inherits(data, "sf")) st_drop_geometry(data) else data
+  check_na(formula, df)
+  groups <- unique(df[[group_col]])
+  fold_rmse <- sapply(groups, function(g) {
+    train <- df[df[[group_col]] != g, ]
+    test  <- df[df[[group_col]] == g, ]
+    m <- MASS::glm.nb(formula, data = train)
+    pred <- predict(m, newdata = test, type = "response")
+    sqrt(mean((test$crashes - pred)^2))
+  })
+  mean(fold_rmse)
+}
+
+# Each row's prediction from the fold where its group was held out
+logo_pred <- function(formula, data, group_col = "game_grp") {
+  df <- if (inherits(data, "sf")) st_drop_geometry(data) else data
+  check_na(formula, df)
+  pred <- rep(NA_real_, nrow(df))
+  for (g in unique(df[[group_col]])) {
+    idx <- df[[group_col]] == g
+    m <- MASS::glm.nb(formula, data = df[!idx, ])
+    pred[idx] <- predict(m, newdata = df[idx, ], type = "response")
+  }
+  pred
+}
+
+# MODEL LOG TIBBLE
+model_log <- tibble(
+  model   = character(),
+  added   = character(),
+  cv_rmse = numeric(),
+  notes   = character()
+)
+
+log_model <- function(log, name, added, formula, data, notes = "") {
+  bind_rows(log, tibble(model = name, added = added,
+                        cv_rmse = logo_rmse(formula, data), notes = notes))
+}
+```
+
+```{r}
+# BASE MODEL
+base_nb <- crashes ~ time_period + district + dist_linc_mi + mean_temp +
+  liquor_hex + hin2020_ft + offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "base_nb", "base predictors", base_nb, game_panel_tp)
+```
+
+```{r}
+model_log
+```
+
+## 6f. Transforming variables and new equations
+
+The negative binomial regression follows a log link equation where:
+
+$log(expected~no.~of~crashes) = β_0 + β_1x_1 + ...$
+
+**Candidates for Transformation**
+
+1.  **Factorization**
+    - Both `district` and `time_period` represent labels and not quantities. By converting into factors, we tell the model to estimate a separate effect for each category.
+2.  **Quadratic Term**
+    - `mean_temp` - Crash counts might be lower at moderate temperatures and higher at both colder and hotter temperatures.
+
+    - `dist_linc_mi` -
+3.  **Log Transformation**
+    - `liquor licenses` and `HIN (feet)`
+
+    - Both are highly right-skewed.
+
+```{r}
+library(ggplot2)
+
+# QUADRATIC TERM
+
+ggplot(game_panel_tp, aes(x = dist_linc_mi)) +
+  geom_histogram(bins = 30, na.rm = TRUE) +
+  labs(x = "Distance to the Linc (miles)", y = "Number of observations") +
+  theme_minimal()
+
+ggplot(game_panel_tp, aes(x = mean_temp)) +
+  geom_histogram(bins = 30, na.rm = TRUE) +
+  labs(x = "Mean temperature (degrees Faherenheit)", y = "Number of observations") +
+  theme_minimal()
+```
+
+```{r}
+
+# LOG TRANSFORMATION
+
+ggplot(game_panel_tp, aes(x = liquor_hex)) + geom_histogram(bins = 30, na.rm = TRUE) + labs(x = "Number of Liquors Licenses Per Hexagon", y = "Number of observations") + theme_minimal()
+
+ggplot(game_panel_tp, aes(x = hin2020_ft)) + geom_histogram(bins = 30, na.rm = TRUE) + labs(x = "HIN in feet", y = "Number of observations") + theme_minimal()
+
+
+```
+
+```{r}
+library(rlang)
+
+predictors_nb <- c("dist_linc_mi", "liquor_hex", "hin2020_ft")
+c0 <- 0.5   # small constant so zero-crash hexagons don't become log(0)
+
+hex_df <- game_panel_tp %>%
+  group_by(hex_id) %>%
+  summarise(crashes  = sum(crashes),
+            exposure = sum(n_dates * period_hours),
+            across(all_of(predictors_nb), first), .groups = "drop") %>%
+  mutate(log_rate = log((crashes + c0) / exposure))
+
+for (pred in predictors_nb) {
+  p <- ggplot(hex_df, aes(x = !!parse_expr(pred), y = log_rate)) +
+    geom_point(alpha = 0.4, color = "darkblue") +
+    geom_smooth(color = "red", se = FALSE) +
+    theme_minimal() +
+    labs(title = paste("log(crash rate + c) vs", pred),
+         x = pred, y = "log((crashes + 0.5) / exposure)")
+  print(p)
+}
+```
+
+**TRANSFORMING THE VARIABLES**
+
+```{r}
+
+# FACTORIZATION
+# factorizing district and time_period since they are categories. 
+
+game_panel_tp <- game_panel_tp |>
+  dplyr::mutate(
+    district = factor(district),
+    time_period = factor(time_period),
+  )
+
+```
+
+**RUNNING NEW EQUATIONS USING TRANSFORMED VARIABLES**
+
+```{r}
+
+# squaring distance to Linc 
+nb1 <- crashes ~ time_period + district + dist_linc_mi +
+  I(dist_linc_mi^2) + mean_temp + liquor_hex + hin2020_ft +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb1", "base predictors, square dist_linc_mi", nb1, game_panel_tp, "increased RMSE from base a tiny bit")
+
+# logging liquor licenses might need log1p
+nb2 <- crashes ~ time_period + district + dist_linc_mi + mean_temp +
+  log1p(liquor_hex) + hin2020_ft +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb2", "base predictors, log liquor licenses", nb2, game_panel_tp, "increased a bit more than nb1")
+
+# logging HIN feet
+nb3 <- crashes ~ time_period + district + dist_linc_mi + mean_temp +
+  liquor_hex + log1p(hin2020_ft) +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb3", "base predictors, log HIN feet", nb3, game_panel_tp, "decreased 0.0005663 in RMSE from base")
+
+# using all three transformed variables 
+nb4 <- crashes ~ time_period + district + dist_linc_mi +
+  I(dist_linc_mi^2) + mean_temp +  log1p(liquor_hex) + log1p(hin2020_ft) +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb4", "base predictors + three transformed var", nb4, game_panel_tp, "decreased in RMSE from base")
+
+# quadratic temperature term
+# crash counts might be lower at moderate temperatures and higher at both colder and hotter temperatures
+
+nb5 <- crashes ~ time_period + district + dist_linc_mi + mean_temp + I(mean_temp^2) +
+  log1p(liquor_hex) + log1p(hin2020_ft) +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb5", "base predictors + transformed var + quadratic temp term", nb5, game_panel_tp, "lowest RMSE so far")
+
+# adding wind
+nb6 <- crashes ~ time_period + district + dist_linc_mi + I(dist_linc_mi^2) + mean_temp + I(mean_temp^2) + mean_wind +
+  log1p(liquor_hex) + log1p(hin2020_ft) +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "nb6", "+ wind", nb6, game_panel_tp, "")
+
+
+```
+
+**UPDATED MODEL LOG**
+
+```{r}
+model_log
+#model_log <- list()
+```
+
+## 6g. Final Model
+
+Our final model uses the following variables:
+
+- `time_period`
+
+- `district`
+
+- `dist_linc_mi`
+
+- `mean_temp`
+
+- `liquor_hex`
+
+- `log1p(hin2020_ft)`
+
+- `offset(log(n_dates * period_hours))`
+
+```{r}
+# MODEL WITH LOWEST RMSE
+final_model <- crashes ~ time_period + district + dist_linc_mi + mean_temp +
+  liquor_hex + log1p(hin2020_ft) +
+  offset(log(n_dates * period_hours))
+
+model_log <- log_model(model_log, "final_model", "base predictors, log HIN feet", final_model, game_panel_tp, "decreased 0.0005663 in RMSE from base")
+
+model_log
+```
+
+**Model coefficients:**
+
+*Confidence intervals are Wald intervals on a 95% confidence. `ci_low` and `ci_high` are the lower and upper ends of the range of values that is considered believable.*
+
+```{r}
+library(MASS)
+
+nb_final <- glm.nb(final_model, data = game_panel_tp)
+
+coef_tbl <- tibble(term     = names(coef(nb_final)),
+                   beta     = coef(nb_final),
+                   exp_beta = exp(coef(nb_final)),
+                   se       = sqrt(diag(vcov(nb_final)))) %>%
+  mutate(p_value = 2 * pnorm(-abs(beta / se)),
+         ci_low  = exp(beta - 1.96 * se),
+         ci_high = exp(beta + 1.96 * se)) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 3)))
+
+print(coef_tbl, n = Inf)
+```
+
+::: callout-important
+Example of interpretation: `dist_linc_mi` coefficient = -0.0166. The exponent of that is **0.847**. For every mile closer to Lincoln Financial Field, the expected crash rate on game days increases by (1-0.847) = 15%, holding the other predictors constant.
+:::
+
+Overall, there is a range of impacts of each predictor. It seems like time period does not matter because the p-value is very high, but it is still worth including for better prediction on unseen data.
+
+Each mile closer to the Linc brings about 15% more crashes (0.85x per mile), and doubling the feet of High Injury Network in a cell raises crashes by roughly 11%, which tells us game-day crashes land on roads that are already dangerous. Warm days are worse too, with each extra degree adding about 3.5%. Liquor licenses were not significant (1.007x), so the bar story we expected does not hold up. People are more likely driving to watch parties and homes than stumbling out of bars.
+
+By district, the Northeast stands out again: Lower Northeast (3.7x), Upper Northwest (3.5x) and North Delaware (3.4x) are all significantly higher than Center City, while Lower South, home of the stadium, is just 0.28x once distance is controlled for. That likely reflects the traffic control already in place around the Linc. The district confidence intervals are wide, so we read them as a guide to where to look, not as exact multipliers.
+
+# 7. Limitations
+
+**Traffic Data** - PennDOT does not disclose specific dates of crashes in their public car crashes dataset. Many crashes also did not include the specific time of day of the crash. This forced us to filter out data that was missing this information. Because no specific dates were included in the data set, we also were limited in which game day data we could use. We had to be sure that a crash fell on an actual game day.
+
+**Weather Data** - We were able to source weather data from the NFL data set. However, weather information was not provided for the rest of the crashed. Since we didn't have specific dates of crashes, we could not cross reference the crashes with other datasets that had weather condition. We used mean_temp and wind to stand in for weather.
+
+# 8. Statement of Contributions
+
+All team members meaningfully contributed to the idea and execution of this project.
+
++------------------+--------------------------------------------------------------------------------------+
+| Group Member     | Responsibilities                                                                     |
++==================+======================================================================================+
+| Lauryn Chan      | - created the pipeline                                                               |
+|                  |                                                                                      |
+|                  | - downloaded and cleaned initial crash and NFL data                                  |
+|                  |                                                                                      |
+|                  | - LISA hotspots and Poisson distribution                                             |
+|                  |                                                                                      |
+|                  | - wrote limitations                                                                  |
++------------------+--------------------------------------------------------------------------------------+
+| Carenna Thompson | - buffered liquor licences                                                           |
+|                  |                                                                                      |
+|                  | - cleaned and assigned crashes to near the High Injury Network                       |
+|                  |                                                                                      |
+|                  | - wrote executive summary, applications to the city, and outlined winners and losers |
++------------------+--------------------------------------------------------------------------------------+
+| Cindy Trac       | - cleaned and coded time and temperature of crash data                               |
+|                  |                                                                                      |
+|                  | - transformed and wrote the final model                                              |
+|                  |                                                                                      |
+|                  | - created dashboard mockup                                                           |
+|                  |                                                                                      |
+|                  | - designed and edited slideshow presentation                                         |
++------------------+--------------------------------------------------------------------------------------+
+

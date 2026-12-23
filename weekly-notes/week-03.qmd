@@ -3,3 +3,155 @@ title: "Week 3: "
 description: ""
 date: 2026-09-11
 ---
+
+## What We Did
+
+<!-- CHANGE THIS: replace with your own notes -->
+
+ggplot, coefficient of variation, derived uncertainty, looking at change over time.
+
+## Key Concepts
+
+### Plotting Your Data
+
+| Your Data   | Page (Canvas)      |
+|-------------|--------------------|
+| Estimate    | Position on Y-Axis |
+| Population  | Position on X-Axis |
+| Reliability | Color              |
+| MOE         | Size               |
+
+### Pull ACS Data
+
+```{r}
+ 
+library(dplyr)              
+library(tidycensus)
+
+# pull acs data
+county_data <- get_acs(
+  geography = "county",
+  variables = my_variable,
+  state = my_state,
+  year = 2023,
+  survey = "acs5"
+)
+
+county_data <- county_data %>%
+  mutate(moe_pct = moe / estimate * 100)
+
+county_data <- county_data %>%
+  mutate(reliability = case_when(
+    moe_pct < 5  ~ "High confidence",
+    moe_pct < 10 ~ "Moderate",
+    TRUE         ~ "Low confidence"
+  ))
+```
+
+### Using ggplot
+
+1.  Create a blank canvas.
+
+    p \<- ggplot(data)
+
+2.  Aesthetic mappings. No decorating, just BUSINESS.
+
+    aes(...)
+
+3.  Shape/type of chart.
+
+    geom\_\*(...)
+
+```{r}
+county_data %>%
+  arrange(desc(moe_pct)) %>%
+  mutate(NAME = str_remove(NAME, " County, New York")) %>%
+  slice_head(n = 15) %>%
+  ggplot(aes(x = reorder(NAME, estimate), y = estimate)) +
+  geom_col(fill = "steelblue") +
+  geom_errorbar(aes(ymin = estimate - moe, ymax = estimate + moe), width = 0.3) +
+  coord_flip() +
+  theme_minimal() +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Counties with the largest margins of error",
+    subtitle = "People below 100% of the poverty level, ACS 2023 5-year estimates",
+    x = NULL,
+    y = "Population below poverty level"
+  )
+```
+
+#### aes and geom Functions
+
+Reminders:
+
+1.  to add to ggplot, use + not %\>%
+
+2.  aes(color ...) doesn't describe the actual color, but the legend.
+
+    e.g. In the code below, geom_point is the thing that changes the color of the points. If you just used color = 'blue' in aes, tou will get the legend labelled blue.
+
+    *ggplot(county_data) + aes(x = estimate, y = population, color = 'blue') + geom_point(color = 'blue')*
+
+| Inside aes()             | Not Inside                 |
+|--------------------------|----------------------------|
+| aes(color = reliability) | geom_point(color = "blue") |
+
+| What I Want to Know             | Geom Func                  |
+|---------------------------------|----------------------------|
+| How a variable is spread?       | geom_histogram()           |
+| How do 2 variables relate?      | geom_point()               |
+| How do groups compare?          | geom_boxplot(), geom_col() |
+| How do things change over time? | geom_line()                |
+| How uncertain is a value?       | geom_errorbar()            |
+
+### Coefficient of Variation (CV)
+
+= relative measure of sampling error
+
+$= \frac{standard error}{estimate}*100$
+
+| Low (high reliability)         | **\<15%**  |
+|--------------------------------|------------|
+| **Medium**                     | **15-30%** |
+| **High (high sampling error)** | **\>30%**  |
+
+### Derived Uncertainty
+
+- **moe_sum()** = adding estimates together
+
+- **moe_prop()** = estimate or share of another
+
+- **moe_ratio()** = one not a subset of another (e.g. pop #/ HH income)
+
+### Looking at Change Over Time
+
+When looking at overlapping intervals, we need to consider what data it shares. The following 5-year intervals share 4 years worth of data:
+
+- 2019-2023
+
+- 2028-2022
+
+#### Comparing Non-Overlapping Intervals
+
+- 2014-2018 (HH Income of \$10k, \$45k +/- \$8k)
+
+- 2019-2023 (HH Income of 12k, \$62k +/-\$11k)
+
+We can't say there was an increase of \$2k. We cannot take the difference of estimates without considering the MOE.
+
+#### The Math Behind Standard Error of Difference
+
+$$SE_(diff) = \sqrt{(SE_1^2+SE_2^2)}$$
+
+$$z = \frac{(est_1 - est_2)}{SE_{diff}}$$
+
+$SE_(diff) = \sqrt{(SE_1^2+SE_2^2)}$
+
+$SE_(diff) = \sqrt{\frac{8000}{1.645}^2+\frac{11000}{1.645}^2} \approx {$}8,268$
+
+##### Confidence Interval of Change
+
+$Confidence\:Interval = diff \pm (1.645 * SE_{diff})$
+
+1.645 = 90% confidence level
