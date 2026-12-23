@@ -1,6 +1,6 @@
 ---
 title: "Week 5"
-description: ""
+description: "intro to machine learning - fit vs. prediction, cross validation, k-folds, overfitting, picking features"
 date: 2026-09-25
 ---
 What We Did

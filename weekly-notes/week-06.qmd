@@ -1,6 +1,6 @@
 ---
 title: "Week 6/7"
-description: ""
+description: "feature engineering, interpreting predictors (logged, squared, categorical, interaction, fixed effects)"
 date: 2026-10-15
 ---
 

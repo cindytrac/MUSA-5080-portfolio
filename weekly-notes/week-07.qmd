@@ -1,6 +1,6 @@
 ---
 title: "Week 7 - Spatial Autocorrelation in Errors"
-description: ""
+description: "reading logged predictor, spatial lag, moran's I, buffer count and kNN distance"
 date: 2026-10-16
 editor: 
   markdown: 
