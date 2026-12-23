@@ -1,0 +1,311 @@
+game_id,game_date,season,week,game_type,playoff,weekday,kickoff_et,kickoff_hour,primetime,non_sunday,home_away,opponent,eagles_score,opp_score,result,margin,overtime,div_game,rival_dal,rival_nyg,super_bowl,eagles_spread,eagles_favored,total_line,eagles_rest,roof,temp_f,wind_mph,stadium,attendance,attendance_source,covid_2020,crash_year,crash_month,day_of_week
+2006_18_NYG_PHI,2007-01-07,2006,18,WC,1,Sunday,16:35,16,0,0,home,NYG,23,20,W,3,0,1,0,1,0,6.5,1,45.5,7,outdoors,52,5,Lincoln Financial Field,,,0,2007,1,1
+2006_19_PHI_NO,2007-01-13,2006,19,DIV,1,Saturday,20:00,20,1,1,away,NO,24,27,L,-3,0,0,0,0,0,-5.5,0,48.5,6,dome,,,Louisiana Superdome,,,0,2007,1,7
+2007_01_PHI_GB,2007-09-09,2007,1,REG,0,Sunday,13:00,13,0,0,away,GB,13,16,L,-3,0,0,0,0,0,3.0,1,41.5,7,outdoors,62,9,Lambeau Field,70598,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,9,1
+2007_02_WAS_PHI,2007-09-17,2007,2,REG,0,Monday,20:40,20,1,1,home,WAS,12,20,L,-8,0,1,0,0,0,6.5,1,39,8,outdoors,62,6,Lincoln Financial Field,67726,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,9,2
+2007_03_DET_PHI,2007-09-23,2007,3,REG,0,Sunday,13:00,13,0,0,home,DET,56,21,W,35,0,0,0,0,0,5.0,1,44.5,6,outdoors,76,12,Lincoln Financial Field,67570,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,9,1
+2007_04_PHI_NYG,2007-09-30,2007,4,REG,0,Sunday,20:25,20,1,0,away,NYG,3,16,L,-13,0,1,0,1,0,2.0,1,47.5,7,outdoors,67,8,Giants Stadium,78862,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,9,1
+2007_06_PHI_NYJ,2007-10-14,2007,6,REG,0,Sunday,13:00,13,0,0,away,NYJ,16,9,W,7,0,0,0,0,0,4.0,1,43,14,outdoors,62,12,Giants Stadium,77189,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,10,1
+2007_07_CHI_PHI,2007-10-21,2007,7,REG,0,Sunday,16:15,16,0,0,home,CHI,16,19,L,-3,0,0,0,0,0,5.5,1,42.5,7,outdoors,75,7,Lincoln Financial Field,67806,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,10,1
+2007_08_PHI_MIN,2007-10-28,2007,8,REG,0,Sunday,13:00,13,0,0,away,MIN,23,16,W,7,0,0,0,0,0,-1.0,0,37.5,7,dome,,,Hubert H. Humphrey Metrodome,63019,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,10,1
+2007_09_DAL_PHI,2007-11-04,2007,9,REG,0,Sunday,20:25,20,1,0,home,DAL,17,38,L,-21,0,1,1,0,0,-3.0,0,46,7,outdoors,49,6,Lincoln Financial Field,67688,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,11,1
+2007_10_PHI_WAS,2007-11-11,2007,10,REG,0,Sunday,13:00,13,0,0,away,WAS,33,25,W,8,0,1,0,0,0,-3.0,0,37.5,7,outdoors,49,0,FedExField,90218,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,11,1
+2007_11_MIA_PHI,2007-11-18,2007,11,REG,0,Sunday,13:00,13,0,0,home,MIA,17,7,W,10,0,0,0,0,0,9.5,1,40.5,7,outdoors,42,13,Lincoln Financial Field,68934,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,11,1
+2007_12_PHI_NE,2007-11-25,2007,12,REG,0,Sunday,20:25,20,1,0,away,NE,28,31,L,-3,0,0,0,0,0,-24.0,0,51,7,outdoors,39,8,Gillette Stadium,68756,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,11,1
+2007_13_SEA_PHI,2007-12-02,2007,13,REG,0,Sunday,13:00,13,0,0,home,SEA,24,28,L,-4,0,0,0,0,0,3.0,1,40.5,7,outdoors,33,9,Lincoln Financial Field,68445,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,12,1
+2007_14_NYG_PHI,2007-12-09,2007,14,REG,0,Sunday,13:00,13,0,0,home,NYG,13,16,L,-3,0,1,0,1,0,3.0,1,41.5,7,outdoors,36,3,Lincoln Financial Field,68594,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,12,1
+2007_15_PHI_DAL,2007-12-16,2007,15,REG,0,Sunday,16:15,16,0,0,away,DAL,10,6,W,4,0,1,1,0,0,-10.0,0,48.5,7,outdoors,49,0,Texas Stadium,63777,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,12,1
+2007_16_PHI_NO,2007-12-23,2007,16,REG,0,Sunday,13:00,13,0,0,away,NO,38,23,W,15,0,0,0,0,0,-3.0,0,47.5,7,dome,,,Louisiana Superdome,70011,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,12,1
+2007_17_BUF_PHI,2007-12-30,2007,17,REG,0,Sunday,13:00,13,0,0,home,BUF,17,9,W,8,0,0,0,0,0,9.5,1,39,7,outdoors,42,5,Lincoln Financial Field,68594,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2007,12,1
+2008_01_STL_PHI,2008-09-07,2008,1,REG,0,Sunday,13:00,13,0,0,home,STL,38,3,W,35,0,0,0,0,0,8.0,1,44,7,outdoors,80,11,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,9,1
+2008_02_PHI_DAL,2008-09-15,2008,2,REG,0,Monday,20:30,20,1,1,away,DAL,37,41,L,-4,0,1,1,0,0,-6.5,0,46.5,8,outdoors,76,0,Texas Stadium,63472,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,9,2
+2008_03_PIT_PHI,2008-09-21,2008,3,REG,0,Sunday,16:15,16,0,0,home,PIT,15,6,W,9,0,0,0,0,0,3.5,1,45,6,outdoors,79,3,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,9,1
+2008_04_PHI_CHI,2008-09-28,2008,4,REG,0,Sunday,20:15,20,1,0,away,CHI,20,24,L,-4,0,0,0,0,0,3.0,1,39,7,outdoors,65,8,Soldier Field,62099,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,9,1
+2008_05_WAS_PHI,2008-10-05,2008,5,REG,0,Sunday,13:00,13,0,0,home,WAS,17,23,L,-6,0,1,0,0,0,6.5,1,41.5,7,outdoors,66,4,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,10,1
+2008_06_PHI_SF,2008-10-12,2008,6,REG,0,Sunday,16:15,16,0,0,away,SF,40,26,W,14,0,0,0,0,0,4.5,1,41.5,7,outdoors,64,13,Candlestick Park,67640,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,10,1
+2008_08_ATL_PHI,2008-10-26,2008,8,REG,0,Sunday,13:00,13,0,0,home,ATL,27,14,W,13,0,0,0,0,0,9.5,1,45,14,outdoors,63,10,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,10,1
+2008_09_PHI_SEA,2008-11-02,2008,9,REG,0,Sunday,16:15,16,0,0,away,SEA,26,7,W,19,0,0,0,0,0,7.0,1,43.5,7,outdoors,58,13,Qwest Field,68055,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,11,1
+2008_10_NYG_PHI,2008-11-09,2008,10,REG,0,Sunday,20:15,20,1,0,home,NYG,31,36,L,-5,0,1,0,1,0,3.0,1,42.5,7,outdoors,48,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,11,1
+2008_11_PHI_CIN,2008-11-16,2008,11,REG,0,Sunday,13:00,13,0,0,away,CIN,13,13,T,0,1,0,0,0,0,9.5,1,41,7,outdoors,38,15,Paul Brown Stadium,64633,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,11,1
+2008_12_PHI_BAL,2008-11-23,2008,12,REG,0,Sunday,13:00,13,0,0,away,BAL,7,36,L,-29,0,0,0,0,0,-1.0,0,39.5,7,outdoors,39,5,M&T Bank Stadium,71379,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,11,1
+2008_13_ARI_PHI,2008-11-27,2008,13,REG,0,Thursday,20:15,20,1,1,home,ARI,48,20,W,28,0,0,0,0,0,3.0,1,48.5,4,outdoors,41,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,11,5
+2008_14_PHI_NYG,2008-12-07,2008,14,REG,0,Sunday,13:00,13,0,0,away,NYG,20,14,W,6,0,1,0,1,0,-6.5,0,40.5,10,outdoors,35,21,Giants Stadium,79003,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,12,1
+2008_15_CLE_PHI,2008-12-15,2008,15,REG,0,Monday,20:30,20,1,1,home,CLE,30,10,W,20,0,0,0,0,0,15.5,1,40,8,outdoors,58,12,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,12,2
+2008_16_PHI_WAS,2008-12-21,2008,16,REG,0,Sunday,16:15,16,0,0,away,WAS,3,10,L,-7,0,1,0,0,0,4.5,1,37.5,6,outdoors,42,17,FedExField,82412,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,12,1
+2008_17_DAL_PHI,2008-12-28,2008,17,REG,0,Sunday,16:15,16,0,0,home,DAL,44,6,W,38,0,1,1,0,0,2.5,1,40.5,7,outdoors,62,17,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2008,12,1
+2008_18_PHI_MIN,2009-01-04,2008,18,WC,1,Sunday,16:30,16,0,0,away,MIN,26,14,W,12,0,0,0,0,0,3.0,1,40.5,7,dome,,,Hubert H. Humphrey Metrodome,,,0,2009,1,1
+2008_19_PHI_NYG,2009-01-11,2008,19,DIV,1,Sunday,13:00,13,0,0,away,NYG,23,11,W,12,0,1,0,1,0,-4.0,0,39,7,outdoors,30,20,Giants Stadium,,,0,2009,1,1
+2008_20_PHI_ARI,2009-01-18,2008,20,CON,1,Sunday,16:05,16,0,0,away,ARI,25,32,L,-7,0,0,0,0,0,3.5,1,47,7,closed,,,University of Phoenix Stadium,,,0,2009,1,1
+2009_01_PHI_CAR,2009-09-13,2009,1,REG,0,Sunday,13:00,13,0,0,away,CAR,38,10,W,28,0,0,0,0,0,1.0,1,43.5,7,outdoors,82,5,Bank of America Stadium,73599,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,9,1
+2009_02_NO_PHI,2009-09-20,2009,2,REG,0,Sunday,13:00,13,0,0,home,NO,22,48,L,-26,0,0,0,0,0,-2.5,0,46,7,outdoors,68,2,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,9,1
+2009_03_KC_PHI,2009-09-27,2009,3,REG,0,Sunday,13:00,13,0,0,home,KC,34,14,W,20,0,0,0,0,0,7.5,1,38.5,7,outdoors,69,6,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,9,1
+2009_05_TB_PHI,2009-10-11,2009,5,REG,0,Sunday,13:00,13,0,0,home,TB,33,14,W,19,0,0,0,0,0,15.5,1,41.5,14,outdoors,62,7,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,10,1
+2009_06_PHI_OAK,2009-10-18,2009,6,REG,0,Sunday,16:05,16,0,0,away,OAK,9,13,L,-4,0,0,0,0,0,14.0,1,40.5,7,outdoors,62,15,Oakland-Alameda County Coliseum,49642,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,10,1
+2009_07_PHI_WAS,2009-10-26,2009,7,REG,0,Monday,20:30,20,1,1,away,WAS,27,17,W,10,0,1,0,0,0,9.0,1,38,8,outdoors,57,0,FedExField,88241,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,10,2
+2009_08_NYG_PHI,2009-11-01,2009,8,REG,0,Sunday,13:00,13,0,0,home,NYG,40,17,W,23,0,1,0,1,0,-1.0,0,43,6,outdoors,56,10,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,11,1
+2009_09_DAL_PHI,2009-11-08,2009,9,REG,0,Sunday,20:20,20,1,0,home,DAL,16,20,L,-4,0,1,1,0,0,3.0,1,50,7,outdoors,61,1,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,11,1
+2009_10_PHI_SD,2009-11-15,2009,10,REG,0,Sunday,16:15,16,0,0,away,SD,23,31,L,-8,0,0,0,0,0,-1.0,0,47,7,outdoors,71,8,Qualcomm Stadium,68879,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,11,1
+2009_11_PHI_CHI,2009-11-22,2009,11,REG,0,Sunday,20:20,20,1,0,away,CHI,24,20,W,4,0,0,0,0,0,3.5,1,46.5,7,outdoors,47,5,Soldier Field,62421,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,11,1
+2009_12_WAS_PHI,2009-11-29,2009,12,REG,0,Sunday,13:00,13,0,0,home,WAS,27,24,W,3,0,1,0,0,0,9.5,1,40.5,7,outdoors,56,10,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,11,1
+2009_13_PHI_ATL,2009-12-06,2009,13,REG,0,Sunday,13:00,13,0,0,away,ATL,34,7,W,27,0,0,0,0,0,4.0,1,43.5,7,dome,,,Georgia Dome,69560,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,12,1
+2009_14_PHI_NYG,2009-12-13,2009,14,REG,0,Sunday,20:20,20,1,0,away,NYG,45,38,W,7,0,1,0,1,0,1.0,1,42.5,7,outdoors,42,0,Giants Stadium,78780,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,12,1
+2009_15_SF_PHI,2009-12-20,2009,15,REG,0,Sunday,16:15,16,0,0,home,SF,27,13,W,14,0,0,0,0,0,7.0,1,41,7,outdoors,32,18,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,12,1
+2009_16_DEN_PHI,2009-12-27,2009,16,REG,0,Sunday,16:15,16,0,0,home,DEN,30,27,W,3,0,0,0,0,0,7.0,1,43,7,outdoors,45,7,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2009,12,1
+2009_17_PHI_DAL,2010-01-03,2009,17,REG,0,Sunday,16:15,16,0,0,away,DAL,0,24,L,-24,0,1,1,0,0,-3.0,0,47.5,7,closed,,,Cowboys Stadium,100621,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,1,1
+2009_18_PHI_DAL,2010-01-09,2009,18,WC,1,Saturday,20:00,20,1,1,away,DAL,14,34,L,-20,0,1,1,0,0,-3.5,0,45.5,6,closed,,,Cowboys Stadium,,,0,2010,1,7
+2010_01_GB_PHI,2010-09-12,2010,1,REG,0,Sunday,16:15,16,0,0,home,GB,20,27,L,-7,0,0,0,0,0,-3.0,0,47.5,7,outdoors,69,4,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,9,1
+2010_02_PHI_DET,2010-09-19,2010,2,REG,0,Sunday,13:00,13,0,0,away,DET,35,32,W,3,0,0,0,0,0,6.5,1,41,7,dome,,,Ford Field,56688,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,9,1
+2010_03_PHI_JAX,2010-09-26,2010,3,REG,0,Sunday,16:05,16,0,0,away,JAX,28,3,W,25,0,0,0,0,0,2.0,1,45,7,outdoors,89,5,EverBank Field,63256,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,9,1
+2010_04_WAS_PHI,2010-10-03,2010,4,REG,0,Sunday,16:15,16,0,0,home,WAS,12,17,L,-5,0,1,0,0,0,5.0,1,44,7,outdoors,63,13,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,10,1
+2010_05_PHI_SF,2010-10-10,2010,5,REG,0,Sunday,20:20,20,1,0,away,SF,27,24,W,3,0,0,0,0,0,-3.0,0,39.5,7,outdoors,71,10,Candlestick Park,69732,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,10,1
+2010_06_ATL_PHI,2010-10-17,2010,6,REG,0,Sunday,13:00,13,0,0,home,ATL,31,17,W,14,0,0,0,0,0,1.0,1,43,7,outdoors,66,12,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,10,1
+2010_07_PHI_TEN,2010-10-24,2010,7,REG,0,Sunday,13:00,13,0,0,away,TEN,19,37,L,-18,0,0,0,0,0,-3.0,0,41,7,outdoors,78,22,LP Field,69143,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,10,1
+2010_09_IND_PHI,2010-11-07,2010,9,REG,0,Sunday,16:15,16,0,0,home,IND,26,24,W,2,0,0,0,0,0,3.5,1,46.5,14,outdoors,52,18,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,11,1
+2010_10_PHI_WAS,2010-11-15,2010,10,REG,0,Monday,20:30,20,1,1,away,WAS,59,28,W,31,0,1,0,0,0,3.5,1,43.5,8,outdoors,52,3,FedExField,84912,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,11,2
+2010_11_NYG_PHI,2010-11-21,2010,11,REG,0,Sunday,20:20,20,1,0,home,NYG,27,17,W,10,0,1,0,1,0,3.5,1,47.5,6,outdoors,45,7,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,11,1
+2010_12_PHI_CHI,2010-11-28,2010,12,REG,0,Sunday,16:15,16,0,0,away,CHI,26,31,L,-5,0,0,0,0,0,3.0,1,41.5,7,outdoors,45,16,Soldier Field,62147,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,11,1
+2010_13_HOU_PHI,2010-12-02,2010,13,REG,0,Thursday,20:20,20,1,1,home,HOU,34,24,W,10,0,0,0,0,0,8.5,1,51,4,outdoors,36,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,12,5
+2010_14_PHI_DAL,2010-12-12,2010,14,REG,0,Sunday,20:20,20,1,0,away,DAL,30,27,W,3,0,1,1,0,0,4.0,1,50.5,10,closed,,,Cowboys Stadium,85673,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,12,1
+2010_15_PHI_NYG,2010-12-19,2010,15,REG,0,Sunday,13:00,13,0,0,away,NYG,38,31,W,7,0,1,0,1,0,-3.0,0,46.5,7,outdoors,33,6,New Meadowlands Stadium,81223,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,12,1
+2010_16_MIN_PHI,2010-12-28,2010,16,REG,0,Tuesday,20:00,20,1,1,home,MIN,14,24,L,-10,0,0,0,0,0,14.0,1,44,9,outdoors,32,10,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2010,12,3
+2010_17_DAL_PHI,2011-01-02,2010,17,REG,0,Sunday,16:15,16,0,0,home,DAL,13,14,L,-1,0,1,1,0,0,-1.5,0,43,5,outdoors,40,10,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,1,1
+2010_18_GB_PHI,2011-01-09,2010,18,WC,1,Sunday,16:30,16,0,0,home,GB,16,21,L,-5,0,0,0,0,0,1.0,1,46.5,7,outdoors,30,18,Lincoln Financial Field,,,0,2011,1,1
+2011_01_PHI_STL,2011-09-11,2011,1,REG,0,Sunday,13:00,13,0,0,away,STL,31,13,W,18,0,0,0,0,0,3.5,1,44,7,dome,,,Edward Jones Dome,56722,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,9,1
+2011_02_PHI_ATL,2011-09-18,2011,2,REG,0,Sunday,20:20,20,1,0,away,ATL,31,35,L,-4,0,0,0,0,0,2.5,1,49,7,dome,,,Georgia Dome,69608,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,9,1
+2011_03_NYG_PHI,2011-09-25,2011,3,REG,0,Sunday,13:00,13,0,0,home,NYG,16,29,L,-13,0,1,0,1,0,9.0,1,46.5,7,outdoors,76,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,9,1
+2011_04_SF_PHI,2011-10-02,2011,4,REG,0,Sunday,13:00,13,0,0,home,SF,23,24,L,-1,0,0,0,0,0,9.5,1,43.5,7,outdoors,54,20,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,10,1
+2011_05_PHI_BUF,2011-10-09,2011,5,REG,0,Sunday,13:00,13,0,0,away,BUF,24,31,L,-7,0,0,0,0,0,3.0,1,52.5,7,outdoors,74,6,Ralph Wilson Stadium,69803,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,10,1
+2011_06_PHI_WAS,2011-10-16,2011,6,REG,0,Sunday,13:00,13,0,0,away,WAS,20,13,W,7,0,1,0,0,0,3.0,1,46.5,7,outdoors,68,7,FedExField,80447,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,10,1
+2011_08_DAL_PHI,2011-10-30,2011,8,REG,0,Sunday,20:20,20,1,0,home,DAL,34,7,W,27,0,1,1,0,0,3.0,1,49,14,outdoors,42,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,10,1
+2011_09_CHI_PHI,2011-11-07,2011,9,REG,0,Monday,20:30,20,1,1,home,CHI,24,30,L,-6,0,0,0,0,0,9.0,1,47.5,8,outdoors,51,2,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,11,2
+2011_10_ARI_PHI,2011-11-13,2011,10,REG,0,Sunday,13:00,13,0,0,home,ARI,17,21,L,-4,0,0,0,0,0,13.5,1,47,6,outdoors,60,15,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,11,1
+2011_11_PHI_NYG,2011-11-20,2011,11,REG,0,Sunday,20:20,20,1,0,away,NYG,17,10,W,7,0,1,0,1,0,-6.0,0,45,7,outdoors,58,10,MetLife Stadium,79743,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,11,1
+2011_12_NE_PHI,2011-11-27,2011,12,REG,0,Sunday,16:15,16,0,0,home,NE,20,38,L,-18,0,0,0,0,0,-3.0,0,50.5,7,outdoors,63,12,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,11,1
+2011_13_PHI_SEA,2011-12-01,2011,13,REG,0,Thursday,20:20,20,1,1,away,SEA,14,31,L,-17,0,0,0,0,0,3.0,1,43.5,4,outdoors,38,2,CenturyLink Field,67039,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,12,5
+2011_14_PHI_MIA,2011-12-11,2011,14,REG,0,Sunday,13:00,13,0,0,away,MIA,26,10,W,16,0,0,0,0,0,-3.0,0,44.5,10,outdoors,75,11,Sun Life Stadium,67823,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,12,1
+2011_15_NYJ_PHI,2011-12-18,2011,15,REG,0,Sunday,16:15,16,0,0,home,NYJ,45,19,W,26,0,0,0,0,0,3.0,1,44,7,outdoors,35,9,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,12,1
+2011_16_PHI_DAL,2011-12-24,2011,16,REG,0,Saturday,16:15,16,0,1,away,DAL,20,7,W,13,0,1,1,0,0,1.5,1,49.5,6,closed,,,Cowboys Stadium,84834,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2011,12,7
+2011_17_WAS_PHI,2012-01-01,2011,17,REG,0,Sunday,13:00,13,0,0,home,WAS,34,10,W,24,0,1,0,0,0,7.0,1,44,8,outdoors,53,11,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,1,1
+2012_01_PHI_CLE,2012-09-09,2012,1,REG,0,Sunday,13:00,13,0,0,away,CLE,17,16,W,1,0,0,0,0,0,9.0,1,42,7,outdoors,68,9,Cleveland Browns Stadium,68693,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,9,1
+2012_02_BAL_PHI,2012-09-16,2012,2,REG,0,Sunday,13:00,13,0,0,home,BAL,24,23,W,1,0,0,0,0,0,3.0,1,46.5,7,outdoors,72,5,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,9,1
+2012_03_PHI_ARI,2012-09-23,2012,3,REG,0,Sunday,16:05,16,0,0,away,ARI,6,27,L,-21,0,0,0,0,0,3.0,1,42.5,7,closed,,,University of Phoenix Stadium,60436,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,9,1
+2012_04_NYG_PHI,2012-09-30,2012,4,REG,0,Sunday,20:20,20,1,0,home,NYG,19,17,W,2,0,1,0,1,0,1.5,1,46,7,outdoors,63,6,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,9,1
+2012_05_PHI_PIT,2012-10-07,2012,5,REG,0,Sunday,13:00,13,0,0,away,PIT,14,16,L,-2,0,0,0,0,0,-4.0,0,44,7,outdoors,48,4,Heinz Field,64737,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,10,1
+2012_06_DET_PHI,2012-10-14,2012,6,REG,0,Sunday,13:00,13,0,0,home,DET,23,26,L,-3,1,0,0,0,0,3.5,1,47.5,7,outdoors,66,15,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,10,1
+2012_08_ATL_PHI,2012-10-28,2012,8,REG,0,Sunday,13:00,13,0,0,home,ATL,17,30,L,-13,0,0,0,0,0,1.5,1,43.5,14,outdoors,58,16,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,10,1
+2012_09_PHI_NO,2012-11-05,2012,9,REG,0,Monday,20:30,20,1,1,away,NO,13,28,L,-15,0,0,0,0,0,-2.5,0,52,8,dome,,,Mercedes-Benz Superdome,73099,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,11,2
+2012_10_DAL_PHI,2012-11-11,2012,10,REG,0,Sunday,16:25,16,0,0,home,DAL,23,38,L,-15,0,1,1,0,0,-1.0,0,44,6,outdoors,63,7,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,11,1
+2012_11_PHI_WAS,2012-11-18,2012,11,REG,0,Sunday,13:00,13,0,0,away,WAS,6,31,L,-25,0,1,0,0,0,-3.5,0,46,7,outdoors,52,9,FedExField,79327,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,11,1
+2012_12_CAR_PHI,2012-11-26,2012,12,REG,0,Monday,20:30,20,1,1,home,CAR,22,30,L,-8,0,0,0,0,0,-3.0,0,41.5,8,outdoors,36,2,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,11,2
+2012_13_PHI_DAL,2012-12-02,2012,13,REG,0,Sunday,20:20,20,1,0,away,DAL,33,38,L,-5,0,1,1,0,0,-10.5,0,44,6,closed,,,Cowboys Stadium,81851,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,12,1
+2012_14_PHI_TB,2012-12-09,2012,14,REG,0,Sunday,13:00,13,0,0,away,TB,23,21,W,2,0,0,0,0,0,-8.0,0,47.5,7,outdoors,69,1,Raymond James Stadium,64941,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,12,1
+2012_15_CIN_PHI,2012-12-13,2012,15,REG,0,Thursday,20:20,20,1,1,home,CIN,13,34,L,-21,0,0,0,0,0,-4.5,0,45,4,outdoors,36,1,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,12,5
+2012_16_WAS_PHI,2012-12-23,2012,16,REG,0,Sunday,13:00,13,0,0,home,WAS,20,27,L,-7,0,1,0,0,0,-3.5,0,46,10,outdoors,40,11,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,12,1
+2012_17_PHI_NYG,2012-12-30,2012,17,REG,0,Sunday,13:00,13,0,0,away,NYG,7,42,L,-35,0,1,0,1,0,-6.5,0,44,7,outdoors,32,13,MetLife Stadium,80657,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2012,12,1
+2013_01_PHI_WAS,2013-09-09,2013,1,REG,0,Monday,19:00,19,1,1,away,WAS,33,27,W,6,0,1,0,0,0,-4.0,0,51,7,outdoors,80,9,FedExField,82743,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,9,2
+2013_02_SD_PHI,2013-09-15,2013,2,REG,0,Sunday,13:00,13,0,0,home,SD,30,33,L,-3,0,0,0,0,0,7.5,1,51,6,outdoors,71,6,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,9,1
+2013_03_KC_PHI,2013-09-19,2013,3,REG,0,Thursday,20:25,20,1,1,home,KC,16,26,L,-10,0,0,0,0,0,3.0,1,50,4,outdoors,73,4,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,9,5
+2013_04_PHI_DEN,2013-09-29,2013,4,REG,0,Sunday,16:25,16,0,0,away,DEN,20,52,L,-32,0,0,0,0,0,-10.5,0,57.5,10,outdoors,76,8,Sports Authority Field at Mile High,77002,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,9,1
+2013_05_PHI_NYG,2013-10-06,2013,5,REG,0,Sunday,13:00,13,0,0,away,NYG,36,21,W,15,0,1,0,1,0,1.0,1,53.5,7,outdoors,66,6,MetLife Stadium,80738,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,10,1
+2013_06_PHI_TB,2013-10-13,2013,6,REG,0,Sunday,13:00,13,0,0,away,TB,31,20,W,11,0,0,0,0,0,2.5,1,44.5,7,outdoors,82,3,Raymond James Stadium,62505,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,10,1
+2013_07_DAL_PHI,2013-10-20,2013,7,REG,0,Sunday,13:00,13,0,0,home,DAL,3,17,L,-14,0,1,1,0,0,3.0,1,55,7,outdoors,60,13,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,10,1
+2013_08_NYG_PHI,2013-10-27,2013,8,REG,0,Sunday,13:00,13,0,0,home,NYG,7,15,L,-8,0,1,0,1,0,5.5,1,49,7,outdoors,56,13,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,10,1
+2013_09_PHI_OAK,2013-11-03,2013,9,REG,0,Sunday,16:05,16,0,0,away,OAK,49,20,W,29,0,0,0,0,0,1.0,1,45.5,7,outdoors,62,6,O.co Coliseum,51751,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,11,1
+2013_10_PHI_GB,2013-11-10,2013,10,REG,0,Sunday,13:00,13,0,0,away,GB,27,13,W,14,0,0,0,0,0,1.0,1,47,7,outdoors,45,12,Lambeau Field,78011,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,11,1
+2013_11_WAS_PHI,2013-11-17,2013,11,REG,0,Sunday,13:00,13,0,0,home,WAS,24,16,W,8,0,1,0,0,0,4.5,1,54.5,7,outdoors,64,7,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,11,1
+2013_13_ARI_PHI,2013-12-01,2013,13,REG,0,Sunday,13:00,13,0,0,home,ARI,24,21,W,3,0,0,0,0,0,3.5,1,48,14,outdoors,46,4,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,12,1
+2013_14_DET_PHI,2013-12-08,2013,14,REG,0,Sunday,13:00,13,0,0,home,DET,34,20,W,14,0,0,0,0,0,2.5,1,54,7,outdoors,27,6,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,12,1
+2013_15_PHI_MIN,2013-12-15,2013,15,REG,0,Sunday,13:00,13,0,0,away,MIN,30,48,L,-18,0,0,0,0,0,6.5,1,53,7,dome,,,Mall of America Field,64087,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,12,1
+2013_16_CHI_PHI,2013-12-22,2013,16,REG,0,Sunday,20:30,20,1,0,home,CHI,54,11,W,43,0,0,0,0,0,2.5,1,53.5,7,outdoors,62,11,Lincoln Financial Field,69144,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,12,1
+2013_17_PHI_DAL,2013-12-29,2013,17,REG,0,Sunday,20:30,20,1,0,away,DAL,24,22,W,2,0,1,1,0,0,7.5,1,54,7,closed,,,AT&T Stadium,91166,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2013,12,1
+2013_18_NO_PHI,2014-01-04,2013,18,WC,1,Saturday,20:10,20,1,1,home,NO,24,26,L,-2,0,0,0,0,0,3.0,1,55.5,6,outdoors,25,5,Lincoln Financial Field,,,0,2014,1,7
+2014_01_JAX_PHI,2014-09-07,2014,1,REG,0,Sunday,13:00,13,0,0,home,JAX,34,17,W,17,0,0,0,0,0,10.0,1,49,7,outdoors,75,9,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,9,1
+2014_02_PHI_IND,2014-09-15,2014,2,REG,0,Monday,20:30,20,1,1,away,IND,30,27,W,3,0,0,0,0,0,-3.0,0,53.5,8,closed,,,Lucas Oil Stadium,64871,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,9,2
+2014_03_WAS_PHI,2014-09-21,2014,3,REG,0,Sunday,13:00,13,0,0,home,WAS,37,34,W,3,0,1,0,0,0,4.0,1,50.5,6,outdoors,79,4,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,9,1
+2014_04_PHI_SF,2014-09-28,2014,4,REG,0,Sunday,16:25,16,0,0,away,SF,21,26,L,-5,0,0,0,0,0,-3.5,0,48.5,7,outdoors,72,4,Levi's Stadium,70799,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,9,1
+2014_05_STL_PHI,2014-10-05,2014,5,REG,0,Sunday,13:00,13,0,0,home,STL,34,28,W,6,0,0,0,0,0,3.5,1,48,7,outdoors,59,16,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,10,1
+2014_06_NYG_PHI,2014-10-12,2014,6,REG,0,Sunday,20:30,20,1,0,home,NYG,27,0,W,27,0,1,0,1,0,1.0,1,50.5,7,outdoors,57,5,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,10,1
+2014_08_PHI_ARI,2014-10-26,2014,8,REG,0,Sunday,16:05,16,0,0,away,ARI,20,24,L,-4,0,0,0,0,0,-1.0,0,49,14,closed,,,University of Phoenix Stadium,61789,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,10,1
+2014_09_PHI_HOU,2014-11-02,2014,9,REG,0,Sunday,13:00,13,0,0,away,HOU,31,21,W,10,0,0,0,0,0,1.5,1,48.5,7,closed,,,NRG Stadium,71780,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,11,1
+2014_10_CAR_PHI,2014-11-10,2014,10,REG,0,Monday,20:30,20,1,1,home,CAR,45,21,W,24,0,0,0,0,0,7.0,1,48.5,8,outdoors,52,5,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,11,2
+2014_11_PHI_GB,2014-11-16,2014,11,REG,0,Sunday,16:25,16,0,0,away,GB,20,53,L,-33,0,0,0,0,0,-4.5,0,55.5,6,outdoors,28,13,Lambeau Field,78270,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,11,1
+2014_12_TEN_PHI,2014-11-23,2014,12,REG,0,Sunday,13:00,13,0,0,home,TEN,43,24,W,19,0,0,0,0,0,11.0,1,49,7,outdoors,54,7,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,11,1
+2014_13_PHI_DAL,2014-11-27,2014,13,REG,0,Thursday,16:30,16,0,1,away,DAL,33,10,W,23,0,1,1,0,0,-3.0,0,56.5,4,closed,,,AT&T Stadium,91379,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,11,5
+2014_14_SEA_PHI,2014-12-07,2014,14,REG,0,Sunday,16:25,16,0,0,home,SEA,14,24,L,-10,0,0,0,0,0,-1.5,0,48,10,outdoors,45,15,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,12,1
+2014_15_DAL_PHI,2014-12-14,2014,15,REG,0,Sunday,20:30,20,1,0,home,DAL,27,38,L,-11,0,1,1,0,0,3.5,1,54.5,7,outdoors,41,9,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,12,1
+2014_16_PHI_WAS,2014-12-20,2014,16,REG,0,Saturday,16:25,16,0,1,away,WAS,24,27,L,-3,0,1,0,0,0,7.0,1,51,6,outdoors,37,0,FedExField,78897,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,12,7
+2014_17_PHI_NYG,2014-12-28,2014,17,REG,0,Sunday,13:00,13,0,0,away,NYG,34,26,W,8,0,1,0,1,0,1.0,1,51.5,8,outdoors,48,8,MetLife Stadium,79150,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2014,12,1
+2015_01_PHI_ATL,2015-09-14,2015,1,REG,0,Monday,19:10,19,1,1,away,ATL,24,26,L,-2,0,0,0,0,0,3.5,1,55,7,dome,,,Georgia Dome,70516,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,9,2
+2015_02_DAL_PHI,2015-09-20,2015,2,REG,0,Sunday,16:25,16,0,0,home,DAL,10,20,L,-10,0,1,1,0,0,7.0,1,53,6,outdoors,77,15,Lincoln Financial Field,69296,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,9,1
+2015_03_PHI_NYJ,2015-09-27,2015,3,REG,0,Sunday,13:00,13,0,0,away,NYJ,24,17,W,7,0,0,0,0,0,-3.0,0,47,7,outdoors,66,7,MetLife Stadium,78160,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,9,1
+2015_04_PHI_WAS,2015-10-04,2015,4,REG,0,Sunday,13:00,13,0,0,away,WAS,20,23,L,-3,0,1,0,0,0,3.0,1,46,7,outdoors,58,13,FedExField,74767,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,10,1
+2015_05_NO_PHI,2015-10-11,2015,5,REG,0,Sunday,13:00,13,0,0,home,NO,39,17,W,22,0,0,0,0,0,6.5,1,49.5,7,outdoors,67,6,Lincoln Financial Field,69296,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,10,1
+2015_06_NYG_PHI,2015-10-19,2015,6,REG,0,Monday,20:30,20,1,1,home,NYG,27,7,W,20,0,1,0,1,0,3.5,1,50.5,8,outdoors,44,6,Lincoln Financial Field,69296,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,10,2
+2015_07_PHI_CAR,2015-10-25,2015,7,REG,0,Sunday,20:30,20,1,0,away,CAR,16,27,L,-11,0,0,0,0,0,-3.0,0,46,6,outdoors,71,0,Bank of America Stadium,74194,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,10,1
+2015_09_PHI_DAL,2015-11-08,2015,9,REG,0,Sunday,20:30,20,1,0,away,DAL,33,27,W,6,1,1,1,0,0,3.0,1,43.5,14,closed,,,AT&T Stadium,91827,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,11,1
+2015_10_MIA_PHI,2015-11-15,2015,10,REG,0,Sunday,13:00,13,0,0,home,MIA,19,20,L,-1,0,0,0,0,0,5.5,1,49,7,outdoors,59,13,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,11,1
+2015_11_TB_PHI,2015-11-22,2015,11,REG,0,Sunday,13:00,13,0,0,home,TB,17,45,L,-28,0,0,0,0,0,7.0,1,46,7,outdoors,48,15,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,11,1
+2015_12_PHI_DET,2015-11-26,2015,12,REG,0,Thursday,12:30,12,0,1,away,DET,14,45,L,-31,0,0,0,0,0,-3.0,0,46.5,4,dome,,,Ford Field,64445,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,11,5
+2015_13_PHI_NE,2015-12-06,2015,13,REG,0,Sunday,16:25,16,0,0,away,NE,35,28,W,7,0,0,0,0,0,-9.5,0,49.5,10,outdoors,52,5,Gillette Stadium,66829,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,12,1
+2015_14_BUF_PHI,2015-12-13,2015,14,REG,0,Sunday,13:00,13,0,0,home,BUF,23,20,W,3,0,0,0,0,0,1.0,1,48,7,outdoors,66,3,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,12,1
+2015_15_ARI_PHI,2015-12-20,2015,15,REG,0,Sunday,20:30,20,1,0,home,ARI,17,40,L,-23,0,0,0,0,0,-3.5,0,50.5,7,outdoors,37,4,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,12,1
+2015_16_WAS_PHI,2015-12-26,2015,16,REG,0,Saturday,20:25,20,1,1,home,WAS,24,38,L,-14,0,1,0,0,0,3.5,1,48,6,outdoors,52,6,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2015,12,7
+2015_17_PHI_NYG,2016-01-03,2015,17,REG,0,Sunday,13:00,13,0,0,away,NYG,35,30,W,5,0,1,0,1,0,-4.0,0,51,8,outdoors,45,17,MetLife Stadium,78023,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,1,1
+2016_01_CLE_PHI,2016-09-11,2016,1,REG,0,Sunday,13:00,13,0,0,home,CLE,29,10,W,19,0,0,0,0,0,3.5,1,41,7,outdoors,85,14,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,9,1
+2016_02_PHI_CHI,2016-09-19,2016,2,REG,0,Monday,20:30,20,1,1,away,CHI,29,14,W,15,0,0,0,0,0,-3.0,0,42.5,8,outdoors,84,5,Soldier Field,62268,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,9,2
+2016_03_PIT_PHI,2016-09-25,2016,3,REG,0,Sunday,16:25,16,0,0,home,PIT,34,3,W,31,0,0,0,0,0,-3.5,0,46.5,6,outdoors,73,7,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,9,1
+2016_05_PHI_DET,2016-10-09,2016,5,REG,0,Sunday,13:00,13,0,0,away,DET,23,24,L,-1,0,0,0,0,0,3.5,1,46,14,dome,,,Ford Field,58047,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,10,1
+2016_06_PHI_WAS,2016-10-16,2016,6,REG,0,Sunday,13:00,13,0,0,away,WAS,20,27,L,-7,0,1,0,0,0,3.0,1,45,7,outdoors,69,13,FedExField,78934,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,10,1
+2016_07_MIN_PHI,2016-10-23,2016,7,REG,0,Sunday,13:00,13,0,0,home,MIN,21,10,W,11,0,0,0,0,0,-2.5,0,39,7,outdoors,62,20,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,10,1
+2016_08_PHI_DAL,2016-10-30,2016,8,REG,0,Sunday,20:30,20,1,0,away,DAL,23,29,L,-6,1,1,1,0,0,-5.0,0,44,7,closed,,,AT&T Stadium,93103,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,10,1
+2016_09_PHI_NYG,2016-11-06,2016,9,REG,0,Sunday,13:00,13,0,0,away,NYG,23,28,L,-5,0,1,0,1,0,-3.0,0,42.5,7,outdoors,56,9,MetLife Stadium,80309,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,11,1
+2016_10_ATL_PHI,2016-11-13,2016,10,REG,0,Sunday,13:00,13,0,0,home,ATL,24,15,W,9,0,0,0,0,0,2.0,1,48.5,7,outdoors,58,10,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,11,1
+2016_11_PHI_SEA,2016-11-20,2016,11,REG,0,Sunday,16:25,16,0,0,away,SEA,15,26,L,-11,0,0,0,0,0,-6.5,0,43,7,outdoors,54,5,CenturyLink Field,69190,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,11,1
+2016_12_GB_PHI,2016-11-28,2016,12,REG,0,Monday,20:30,20,1,1,home,GB,13,27,L,-14,0,0,0,0,0,4.0,1,47,8,outdoors,47,7,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,11,2
+2016_13_PHI_CIN,2016-12-04,2016,13,REG,0,Sunday,13:00,13,0,0,away,CIN,14,32,L,-18,0,0,0,0,0,-1.0,0,42,6,outdoors,42,10,Paul Brown Stadium,55456,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,12,1
+2016_14_WAS_PHI,2016-12-11,2016,14,REG,0,Sunday,13:00,13,0,0,home,WAS,22,27,L,-5,0,1,0,0,0,-1.5,0,48.5,7,outdoors,35,3,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,12,1
+2016_15_PHI_BAL,2016-12-18,2016,15,REG,0,Sunday,13:00,13,0,0,away,BAL,26,27,L,-1,0,0,0,0,0,-5.0,0,41,7,outdoors,62,9,M&T Bank Stadium,71223,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,12,1
+2016_16_NYG_PHI,2016-12-22,2016,16,REG,0,Thursday,20:25,20,1,1,home,NYG,24,19,W,5,0,1,0,1,0,2.0,1,42.5,4,outdoors,40,10,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2016,12,5
+2016_17_DAL_PHI,2017-01-01,2016,17,REG,0,Sunday,13:00,13,0,0,home,DAL,27,13,W,14,0,1,1,0,0,6.5,1,44,10,outdoors,50,10,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,1,1
+2017_01_PHI_WAS,2017-09-10,2017,1,REG,0,Sunday,13:00,13,0,0,away,WAS,30,17,W,13,0,1,0,0,0,2.0,1,49.5,7,outdoors,67,5,FedExField,78685,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,9,1
+2017_02_PHI_KC,2017-09-17,2017,2,REG,0,Sunday,13:00,13,0,0,away,KC,20,27,L,-7,0,0,0,0,0,-4.0,0,46.5,7,outdoors,68,7,Arrowhead Stadium,74971,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,9,1
+2017_03_NYG_PHI,2017-09-24,2017,3,REG,0,Sunday,13:00,13,0,0,home,NYG,27,24,W,3,0,1,0,1,0,5.0,1,42,7,outdoors,89,6,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,9,1
+2017_04_PHI_LAC,2017-10-01,2017,4,REG,0,Sunday,16:05,16,0,0,away,LAC,26,24,W,2,0,0,0,0,0,-1.5,0,48,7,outdoors,72,6,StubHub Center,25374,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,10,1
+2017_05_ARI_PHI,2017-10-08,2017,5,REG,0,Sunday,13:00,13,0,0,home,ARI,34,7,W,27,0,0,0,0,0,6.0,1,45,7,outdoors,77,10,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,10,1
+2017_06_PHI_CAR,2017-10-12,2017,6,REG,0,Thursday,20:25,20,1,1,away,CAR,28,23,W,5,0,0,0,0,0,-3.0,0,44,4,outdoors,72,6,Bank of America Stadium,74373,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,10,5
+2017_07_WAS_PHI,2017-10-23,2017,7,REG,0,Monday,20:30,20,1,1,home,WAS,34,24,W,10,0,1,0,0,0,5.0,1,48.5,11,outdoors,70,9,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,10,2
+2017_08_SF_PHI,2017-10-29,2017,8,REG,0,Sunday,13:00,13,0,0,home,SF,33,10,W,23,0,0,0,0,0,13.0,1,45,6,outdoors,67,12,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,10,1
+2017_09_DEN_PHI,2017-11-05,2017,9,REG,0,Sunday,13:00,13,0,0,home,DEN,51,23,W,28,0,0,0,0,0,7.0,1,41,7,outdoors,61,5,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,11,1
+2017_11_PHI_DAL,2017-11-19,2017,11,REG,0,Sunday,20:30,20,1,0,away,DAL,37,9,W,28,0,1,1,0,0,6.0,1,48,14,closed,,,AT&T Stadium,93247,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,11,1
+2017_12_CHI_PHI,2017-11-26,2017,12,REG,0,Sunday,13:00,13,0,0,home,CHI,31,3,W,28,0,0,0,0,0,14.0,1,43.5,7,outdoors,49,17,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,11,1
+2017_13_PHI_SEA,2017-12-03,2017,13,REG,0,Sunday,20:30,20,1,0,away,SEA,10,24,L,-14,0,0,0,0,0,3.5,1,46.5,7,outdoors,44,3,CenturyLink Field,69075,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,12,1
+2017_14_PHI_LA,2017-12-10,2017,14,REG,0,Sunday,16:25,16,0,0,away,LA,43,35,W,8,0,0,0,0,0,1.0,1,47.5,7,outdoors,83,0,Los Angeles Memorial Coliseum,67752,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,12,1
+2017_15_PHI_NYG,2017-12-17,2017,15,REG,0,Sunday,13:00,13,0,0,away,NYG,34,29,W,5,0,1,0,1,0,7.5,1,40.5,7,outdoors,35,0,MetLife Stadium,76896,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,12,1
+2017_16_OAK_PHI,2017-12-25,2017,16,REG,0,Monday,20:30,20,1,1,home,OAK,19,10,W,9,0,0,0,0,0,10.0,1,46,8,outdoors,29,15,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,12,2
+2017_17_DAL_PHI,2017-12-31,2017,17,REG,0,Sunday,13:00,13,0,0,home,DAL,0,6,L,-6,0,1,1,0,0,-3.5,0,41,6,outdoors,19,17,Lincoln Financial Field,69596,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2017,12,1
+2017_19_ATL_PHI,2018-01-13,2017,19,DIV,1,Saturday,16:35,16,0,1,home,ATL,15,10,W,5,0,0,0,0,0,-2.5,0,40,13,outdoors,32,16,Lincoln Financial Field,,,0,2018,1,7
+2017_20_MIN_PHI,2018-01-21,2017,20,CON,1,Sunday,18:41,18,0,0,home,MIN,38,7,W,31,0,0,0,0,0,-3.0,0,39,8,outdoors,47,5,Lincoln Financial Field,,,0,2018,1,1
+2017_21_PHI_NE,2018-02-04,2017,21,SB,1,Sunday,18:31,18,0,0,neutral,NE,41,33,W,8,0,0,0,0,1,-4.5,0,48.5,14,dome,,,U.S. Bank Stadium,,,0,2018,2,1
+2018_01_ATL_PHI,2018-09-06,2018,1,REG,0,Thursday,20:20,20,1,1,home,ATL,18,12,W,6,0,0,0,0,0,1.0,1,44.5,7,outdoors,81,8,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,9,5
+2018_02_PHI_TB,2018-09-16,2018,2,REG,0,Sunday,13:00,13,0,0,away,TB,21,27,L,-6,0,0,0,0,0,3.0,1,46.5,10,outdoors,91,9,Raymond James Stadium,56552,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,9,1
+2018_03_IND_PHI,2018-09-23,2018,3,REG,0,Sunday,13:00,13,0,0,home,IND,20,16,W,4,0,0,0,0,0,6.5,1,45.5,7,outdoors,61,5,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,9,1
+2018_04_PHI_TEN,2018-09-30,2018,4,REG,0,Sunday,13:00,13,0,0,away,TEN,23,26,L,-3,1,0,0,0,0,3.0,1,41.5,7,outdoors,80,4,Nissan Stadium,69013,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,9,1
+2018_05_MIN_PHI,2018-10-07,2018,5,REG,0,Sunday,16:25,16,0,0,home,MIN,21,23,L,-2,0,0,0,0,0,3.5,1,48,7,outdoors,79,6,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,10,1
+2018_06_PHI_NYG,2018-10-11,2018,6,REG,0,Thursday,20:20,20,1,1,away,NYG,34,13,W,21,0,1,0,1,0,1.5,1,45.5,4,outdoors,70,3,MetLife Stadium,77167,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,10,5
+2018_07_CAR_PHI,2018-10-21,2018,7,REG,0,Sunday,13:00,13,0,0,home,CAR,17,21,L,-4,0,0,0,0,0,5.0,1,45,10,outdoors,49,19,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,10,1
+2018_08_PHI_JAX,2018-10-28,2018,8,REG,0,Sunday,21:30,21,1,0,neutral,JAX,24,18,W,6,0,0,0,0,0,4.0,1,44.5,7,outdoors,48,12,Wembley Stadium,85870,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,10,1
+2018_10_DAL_PHI,2018-11-11,2018,10,REG,0,Sunday,20:20,20,1,0,home,DAL,20,27,L,-7,0,1,1,0,0,7.5,1,45.5,14,outdoors,38,5,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,11,1
+2018_11_PHI_NO,2018-11-18,2018,11,REG,0,Sunday,16:25,16,0,0,away,NO,7,48,L,-41,0,0,0,0,0,-7.0,0,56.5,7,dome,,,Mercedes-Benz Superdome,73042,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,11,1
+2018_12_NYG_PHI,2018-11-25,2018,12,REG,0,Sunday,13:00,13,0,0,home,NYG,25,22,W,3,0,1,0,1,0,4.5,1,49,7,outdoors,56,10,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,11,1
+2018_13_WAS_PHI,2018-12-03,2018,13,REG,0,Monday,20:15,20,1,1,home,WAS,28,13,W,15,0,1,0,0,0,5.5,1,45,8,outdoors,36,15,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,12,2
+2018_14_PHI_DAL,2018-12-09,2018,14,REG,0,Sunday,16:25,16,0,0,away,DAL,23,29,L,-6,1,1,1,0,0,-3.5,0,46,6,closed,,,AT&T Stadium,93127,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,12,1
+2018_15_PHI_LA,2018-12-16,2018,15,REG,0,Sunday,20:20,20,1,0,away,LA,30,23,W,7,0,0,0,0,0,-13.5,0,52.5,7,outdoors,60,5,Los Angeles Memorial Coliseum,74210,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,12,1
+2018_16_HOU_PHI,2018-12-23,2018,16,REG,0,Sunday,13:00,13,0,0,home,HOU,32,30,W,2,0,0,0,0,0,1.0,1,47,7,outdoors,44,5,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,12,1
+2018_17_PHI_WAS,2018-12-30,2018,17,REG,0,Sunday,16:25,16,0,0,away,WAS,24,0,W,24,0,1,0,0,0,6.0,1,43,7,outdoors,46,3,FedExField,63188,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2018,12,1
+2018_18_PHI_CHI,2019-01-06,2018,18,WC,1,Sunday,16:40,16,0,0,away,CHI,16,15,W,1,0,0,0,0,0,-6.5,0,42.5,7,outdoors,39,12,Soldier Field,,,0,2019,1,1
+2018_19_PHI_NO,2019-01-13,2018,19,DIV,1,Sunday,16:40,16,0,0,away,NO,14,20,L,-6,0,0,0,0,0,-8.5,0,52,7,dome,,,Mercedes-Benz Superdome,,,0,2019,1,1
+2019_01_WAS_PHI,2019-09-08,2019,1,REG,0,Sunday,13:00,13,0,0,home,WAS,32,27,W,5,0,1,0,0,0,10.5,1,44,7,outdoors,79,4,Lincoln Financial Field,69696,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,9,1
+2019_02_PHI_ATL,2019-09-15,2019,2,REG,0,Sunday,20:20,20,1,0,away,ATL,20,24,L,-4,0,0,0,0,0,1.0,1,53,7,open,,,Mercedes-Benz Stadium,72443,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,9,1
+2019_03_DET_PHI,2019-09-22,2019,3,REG,0,Sunday,13:00,13,0,0,home,DET,24,27,L,-3,0,0,0,0,0,4.0,1,45,7,outdoors,84,7,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,9,1
+2019_04_PHI_GB,2019-09-26,2019,4,REG,0,Thursday,20:20,20,1,1,away,GB,34,27,W,7,0,0,0,0,0,-3.5,0,46,4,outdoors,60,3,Lambeau Field,77509,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,9,5
+2019_05_NYJ_PHI,2019-10-06,2019,5,REG,0,Sunday,13:00,13,0,0,home,NYJ,31,6,W,25,0,0,0,0,0,14.0,1,43,10,outdoors,68,10,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,10,1
+2019_06_PHI_MIN,2019-10-13,2019,6,REG,0,Sunday,13:00,13,0,0,away,MIN,20,38,L,-18,0,0,0,0,0,-3.5,0,44,7,dome,,,U.S. Bank Stadium,66837,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,10,1
+2019_07_PHI_DAL,2019-10-20,2019,7,REG,0,Sunday,20:20,20,1,0,away,DAL,10,37,L,-27,0,1,1,0,0,-3.0,0,50,7,closed,,,AT&T Stadium,91213,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,10,1
+2019_08_PHI_BUF,2019-10-27,2019,8,REG,0,Sunday,13:00,13,0,0,away,BUF,31,13,W,18,0,0,0,0,0,-1.0,0,39.5,7,outdoors,54,23,New Era Field,69435,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,10,1
+2019_09_CHI_PHI,2019-11-03,2019,9,REG,0,Sunday,13:00,13,0,0,home,CHI,22,14,W,8,0,0,0,0,0,5.0,1,41,7,outdoors,52,13,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,11,1
+2019_11_NE_PHI,2019-11-17,2019,11,REG,0,Sunday,16:25,16,0,0,home,NE,10,17,L,-7,0,0,0,0,0,-4.5,0,45,14,outdoors,42,13,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,11,1
+2019_12_SEA_PHI,2019-11-24,2019,12,REG,0,Sunday,13:00,13,0,0,home,SEA,9,17,L,-8,0,0,0,0,0,-1.0,0,45.5,7,outdoors,40,17,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,11,1
+2019_13_PHI_MIA,2019-12-01,2019,13,REG,0,Sunday,13:00,13,0,0,away,MIA,31,37,L,-6,0,0,0,0,0,10.5,1,45,7,outdoors,82,15,Hard Rock Stadium,65545,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,12,1
+2019_14_NYG_PHI,2019-12-09,2019,14,REG,0,Monday,20:15,20,1,1,home,NYG,23,17,W,6,1,1,0,1,0,9.5,1,45.5,8,outdoors,53,11,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,12,2
+2019_15_PHI_WAS,2019-12-15,2019,15,REG,0,Sunday,13:00,13,0,0,away,WAS,37,27,W,10,0,1,0,0,0,7.0,1,38,6,outdoors,52,13,FedExField,63246,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,12,1
+2019_16_DAL_PHI,2019-12-22,2019,16,REG,0,Sunday,16:25,16,0,0,home,DAL,17,9,W,8,0,1,1,0,0,-2.0,0,47,7,outdoors,47,7,Lincoln Financial Field,69796,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,12,1
+2019_17_PHI_NYG,2019-12-29,2019,17,REG,0,Sunday,16:25,16,0,0,away,NYG,34,17,W,17,0,1,0,1,0,4.0,1,44,7,outdoors,42,5,MetLife Stadium,75029,"tidytuesday_2020 (PFR, REG 2000-2019)",0,2019,12,1
+2019_18_SEA_PHI,2020-01-05,2019,18,WC,1,Sunday,16:40,16,0,0,home,SEA,9,17,L,-8,0,0,0,0,0,1.0,1,44,7,outdoors,41,17,Lincoln Financial Field,,,0,2020,1,1
+2020_01_PHI_WAS,2020-09-13,2020,1,REG,0,Sunday,13:00,13,0,0,away,WAS,17,27,L,-10,0,1,0,0,0,5.5,1,41.5,7,outdoors,76,5,FedExField,,,1,2020,9,1
+2020_02_LA_PHI,2020-09-20,2020,2,REG,0,Sunday,13:00,13,0,0,home,LA,19,37,L,-18,0,0,0,0,0,2.0,1,46,7,outdoors,62,12,Lincoln Financial Field,,,1,2020,9,1
+2020_03_CIN_PHI,2020-09-27,2020,3,REG,0,Sunday,13:00,13,0,0,home,CIN,23,23,T,0,1,0,0,0,0,5.5,1,46.5,7,outdoors,76,5,Lincoln Financial Field,,,1,2020,9,1
+2020_04_PHI_SF,2020-10-04,2020,4,REG,0,Sunday,20:20,20,1,0,away,SF,25,20,W,5,0,0,0,0,0,-8.5,0,45.5,7,outdoors,84,12,Levi's Stadium,,,1,2020,10,1
+2020_05_PHI_PIT,2020-10-11,2020,5,REG,0,Sunday,13:00,13,0,0,away,PIT,29,38,L,-9,0,0,0,0,0,-7.5,0,44,7,outdoors,70,4,Heinz Field,,,1,2020,10,1
+2020_06_BAL_PHI,2020-10-18,2020,6,REG,0,Sunday,13:00,13,0,0,home,BAL,28,30,L,-2,0,0,0,0,0,-10.5,0,46.5,7,outdoors,61,7,Lincoln Financial Field,,,1,2020,10,1
+2020_07_NYG_PHI,2020-10-22,2020,7,REG,0,Thursday,20:20,20,1,1,home,NYG,22,21,W,1,0,1,0,1,0,5.0,1,44.5,4,outdoors,70,4,Lincoln Financial Field,,,1,2020,10,5
+2020_08_DAL_PHI,2020-11-01,2020,8,REG,0,Sunday,20:20,20,1,0,home,DAL,23,9,W,14,0,1,1,0,0,10.0,1,43,10,outdoors,49,17,Lincoln Financial Field,,,1,2020,11,1
+2020_10_PHI_NYG,2020-11-15,2020,10,REG,0,Sunday,13:00,13,0,0,away,NYG,17,27,L,-10,0,1,0,1,0,4.5,1,45,14,outdoors,56,18,MetLife Stadium,,,1,2020,11,1
+2020_11_PHI_CLE,2020-11-22,2020,11,REG,0,Sunday,13:00,13,0,0,away,CLE,17,22,L,-5,0,0,0,0,0,-2.5,0,45.5,7,outdoors,38,8,FirstEnergy Stadium,,,1,2020,11,1
+2020_12_SEA_PHI,2020-11-30,2020,12,REG,0,Monday,20:15,20,1,1,home,SEA,17,23,L,-6,0,0,0,0,0,-6.5,0,50,8,outdoors,60,16,Lincoln Financial Field,,,1,2020,11,2
+2020_13_PHI_GB,2020-12-06,2020,13,REG,0,Sunday,16:25,16,0,0,away,GB,16,30,L,-14,0,0,0,0,0,-8.0,0,50,6,outdoors,34,9,Lambeau Field,,,1,2020,12,1
+2020_14_NO_PHI,2020-12-13,2020,14,REG,0,Sunday,16:25,16,0,0,home,NO,24,21,W,3,0,0,0,0,0,-7.5,0,43,7,outdoors,57,10,Lincoln Financial Field,,,1,2020,12,1
+2020_15_PHI_ARI,2020-12-20,2020,15,REG,0,Sunday,16:05,16,0,0,away,ARI,26,33,L,-7,0,0,0,0,0,-6.5,0,49.5,7,closed,,,State Farm Stadium,,,1,2020,12,1
+2020_16_PHI_DAL,2020-12-27,2020,16,REG,0,Sunday,16:25,16,0,0,away,DAL,17,37,L,-20,0,1,1,0,0,3.0,1,50,7,closed,,,AT&T Stadium,,,1,2020,12,1
+2020_17_WAS_PHI,2021-01-03,2020,17,REG,0,Sunday,20:20,20,1,0,home,WAS,14,20,L,-6,0,1,0,0,0,-6.5,0,43.5,7,outdoors,38,10,Lincoln Financial Field,,,1,2021,1,1
+2021_01_PHI_ATL,2021-09-12,2021,1,REG,0,Sunday,13:00,13,0,0,away,ATL,32,6,W,26,0,0,0,0,0,-3.5,0,49,7,open,,,Mercedes-Benz Stadium,,,0,2021,9,1
+2021_02_SF_PHI,2021-09-19,2021,2,REG,0,Sunday,13:00,13,0,0,home,SF,11,17,L,-6,0,0,0,0,0,-3.0,0,49,7,outdoors,76,13,Lincoln Financial Field,,,0,2021,9,1
+2021_03_PHI_DAL,2021-09-27,2021,3,REG,0,Monday,20:15,20,1,1,away,DAL,21,41,L,-20,0,1,1,0,0,-3.5,0,51.5,8,open,,,AT&T Stadium,,,0,2021,9,2
+2021_04_KC_PHI,2021-10-03,2021,4,REG,0,Sunday,13:00,13,0,0,home,KC,30,42,L,-12,0,0,0,0,0,-7.5,0,53.5,6,outdoors,73,8,Lincoln Financial Field,,,0,2021,10,1
+2021_05_PHI_CAR,2021-10-10,2021,5,REG,0,Sunday,13:00,13,0,0,away,CAR,21,18,W,3,0,0,0,0,0,-2.5,0,46,7,outdoors,76,13,Bank of America Stadium,,,0,2021,10,1
+2021_06_TB_PHI,2021-10-14,2021,6,REG,0,Thursday,20:20,20,1,1,home,TB,22,28,L,-6,0,0,0,0,0,-7.0,0,53,4,outdoors,74,8,Lincoln Financial Field,,,0,2021,10,5
+2021_07_PHI_LV,2021-10-24,2021,7,REG,0,Sunday,16:05,16,0,0,away,LV,22,33,L,-11,0,0,0,0,0,-1.0,0,48,10,dome,,,Allegiant Stadium,,,0,2021,10,1
+2021_08_PHI_DET,2021-10-31,2021,8,REG,0,Sunday,13:00,13,0,0,away,DET,44,6,W,38,0,0,0,0,0,3.0,1,48.5,7,dome,,,Ford Field,,,0,2021,10,1
+2021_09_LAC_PHI,2021-11-07,2021,9,REG,0,Sunday,16:05,16,0,0,home,LAC,24,27,L,-3,0,0,0,0,0,-1.0,0,49.5,7,outdoors,54,11,Lincoln Financial Field,,,0,2021,11,1
+2021_10_PHI_DEN,2021-11-14,2021,10,REG,0,Sunday,16:25,16,0,0,away,DEN,30,13,W,17,0,0,0,0,0,-1.0,0,44.5,7,outdoors,57,19,Empower Field at Mile High,,,0,2021,11,1
+2021_11_NO_PHI,2021-11-21,2021,11,REG,0,Sunday,13:00,13,0,0,home,NO,40,29,W,11,0,0,0,0,0,2.5,1,42.5,7,outdoors,51,4,Lincoln Financial Field,,,0,2021,11,1
+2021_12_PHI_NYG,2021-11-28,2021,12,REG,0,Sunday,13:00,13,0,0,away,NYG,7,13,L,-6,0,1,0,1,0,4.0,1,45.5,7,outdoors,39,4,MetLife Stadium,,,0,2021,11,1
+2021_13_PHI_NYJ,2021-12-05,2021,13,REG,0,Sunday,13:00,13,0,0,away,NYJ,33,18,W,15,0,0,0,0,0,5.0,1,44,7,outdoors,45,0,MetLife Stadium,,,0,2021,12,1
+2021_15_WAS_PHI,2021-12-21,2021,15,REG,0,Tuesday,19:00,19,1,1,home,WAS,27,17,W,10,0,1,0,0,0,10.0,1,39.5,14,outdoors,42,7,Lincoln Financial Field,,,0,2021,12,3
+2021_16_NYG_PHI,2021-12-26,2021,16,REG,0,Sunday,13:00,13,0,0,home,NYG,34,10,W,24,0,1,0,1,0,11.0,1,41,7,outdoors,53,9,Lincoln Financial Field,,,0,2021,12,1
+2021_17_PHI_WAS,2022-01-02,2021,17,REG,0,Sunday,13:00,13,0,0,away,WAS,20,16,W,4,0,1,0,0,0,6.5,1,44.5,7,outdoors,62,4,FedExField,,,0,2022,1,1
+2021_18_DAL_PHI,2022-01-08,2021,18,REG,0,Saturday,20:15,20,1,1,home,DAL,26,51,L,-25,0,1,1,0,0,-6.5,0,46,7,outdoors,31,8,Lincoln Financial Field,,,0,2022,1,7
+2021_19_PHI_TB,2022-01-16,2021,19,WC,1,Sunday,13:00,13,0,0,away,TB,15,31,L,-16,0,0,0,0,0,-7.5,0,45.5,8,outdoors,66,21,Raymond James Stadium,,,0,2022,1,1
+2022_01_PHI_DET,2022-09-11,2022,1,REG,0,Sunday,13:00,13,0,0,away,DET,38,35,W,3,0,0,0,0,0,6.0,1,49,7,dome,,,Ford Field,,,0,2022,9,1
+2022_02_MIN_PHI,2022-09-19,2022,2,REG,0,Monday,20:30,20,1,1,home,MIN,24,7,W,17,0,0,0,0,0,2.5,1,49.5,8,outdoors,,,Lincoln Financial Field,,,0,2022,9,2
+2022_03_PHI_WAS,2022-09-25,2022,3,REG,0,Sunday,13:00,13,0,0,away,WAS,24,8,W,16,0,1,0,0,0,6.0,1,47,6,outdoors,,,FedExField,,,0,2022,9,1
+2022_04_JAX_PHI,2022-10-02,2022,4,REG,0,Sunday,13:00,13,0,0,home,JAX,29,21,W,8,0,0,0,0,0,6.5,1,44,7,outdoors,,,Lincoln Financial Field,,,0,2022,10,1
+2022_05_PHI_ARI,2022-10-09,2022,5,REG,0,Sunday,16:25,16,0,0,away,ARI,20,17,W,3,0,0,0,0,0,5.5,1,48.5,7,closed,,,State Farm Stadium,,,0,2022,10,1
+2022_06_DAL_PHI,2022-10-16,2022,6,REG,0,Sunday,20:20,20,1,0,home,DAL,26,17,W,9,0,1,1,0,0,6.5,1,42.5,7,outdoors,,,Lincoln Financial Field,,,0,2022,10,1
+2022_08_PIT_PHI,2022-10-30,2022,8,REG,0,Sunday,13:00,13,0,0,home,PIT,35,13,W,22,0,0,0,0,0,11.0,1,43,14,outdoors,,,Lincoln Financial Field,,,0,2022,10,1
+2022_09_PHI_HOU,2022-11-03,2022,9,REG,0,Thursday,20:15,20,1,1,away,HOU,29,17,W,12,0,0,0,0,0,14.0,1,45.5,4,closed,,,NRG Stadium,,,0,2022,11,5
+2022_10_WAS_PHI,2022-11-14,2022,10,REG,0,Monday,20:15,20,1,1,home,WAS,21,32,L,-11,0,1,0,0,0,11.0,1,43,11,outdoors,43,6,Lincoln Financial Field,,,0,2022,11,2
+2022_11_PHI_IND,2022-11-20,2022,11,REG,0,Sunday,13:00,13,0,0,away,IND,17,16,W,1,0,0,0,0,0,6.5,1,45.5,6,closed,,,Lucas Oil Stadium,,,0,2022,11,1
+2022_12_GB_PHI,2022-11-27,2022,12,REG,0,Sunday,20:20,20,1,0,home,GB,40,33,W,7,0,0,0,0,0,6.5,1,46,7,outdoors,62,24,Lincoln Financial Field,,,0,2022,11,1
+2022_13_TEN_PHI,2022-12-04,2022,13,REG,0,Sunday,13:00,13,0,0,home,TEN,35,10,W,25,0,0,0,0,0,5.0,1,44.5,7,outdoors,60,7,Lincoln Financial Field,,,0,2022,12,1
+2022_14_PHI_NYG,2022-12-11,2022,14,REG,0,Sunday,13:00,13,0,0,away,NYG,48,22,W,26,0,1,0,1,0,7.5,1,44.5,7,outdoors,37,6,MetLife Stadium,,,0,2022,12,1
+2022_15_PHI_CHI,2022-12-18,2022,15,REG,0,Sunday,13:00,13,0,0,away,CHI,25,20,W,5,0,0,0,0,0,8.5,1,48,7,outdoors,17,17,Soldier Field,,,0,2022,12,1
+2022_16_PHI_DAL,2022-12-24,2022,16,REG,0,Saturday,16:25,16,0,1,away,DAL,34,40,L,-6,0,1,1,0,0,-4.0,0,48,6,closed,,,AT&T Stadium,,,0,2022,12,7
+2022_17_NO_PHI,2023-01-01,2022,17,REG,0,Sunday,13:00,13,0,0,home,NO,10,20,L,-10,0,0,0,0,0,5.5,1,41.5,8,outdoors,54,11,Lincoln Financial Field,,,0,2023,1,1
+2022_18_NYG_PHI,2023-01-08,2022,18,REG,0,Sunday,16:25,16,0,0,home,NYG,22,16,W,6,0,1,0,1,0,16.5,1,42.5,7,outdoors,43,12,Lincoln Financial Field,,,0,2023,1,1
+2022_20_NYG_PHI,2023-01-21,2022,20,DIV,1,Saturday,20:15,20,1,1,home,NYG,38,7,W,31,0,1,0,1,0,8.0,1,48,13,outdoors,40,6,Lincoln Financial Field,,,0,2023,1,7
+2022_21_SF_PHI,2023-01-29,2022,21,CON,1,Sunday,15:00,15,0,0,home,SF,31,7,W,24,0,0,0,0,0,2.5,1,45,8,outdoors,52,14,Lincoln Financial Field,,,0,2023,1,1
+2022_22_KC_PHI,2023-02-12,2022,22,SB,1,Sunday,18:30,18,0,0,neutral,KC,35,38,L,-3,0,0,0,0,1,1.0,1,51,14,closed,,,State Farm Stadium,,,0,2023,2,1
+2023_01_PHI_NE,2023-09-10,2023,1,REG,0,Sunday,16:25,16,0,0,away,NE,25,20,W,5,0,0,0,0,0,3.5,1,44.5,7,outdoors,,,Gillette Stadium,,,0,2023,9,1
+2023_02_MIN_PHI,2023-09-14,2023,2,REG,0,Thursday,20:15,20,1,1,home,MIN,34,28,W,6,0,0,0,0,0,6.0,1,49,4,outdoors,,,Lincoln Financial Field,,,0,2023,9,5
+2023_03_PHI_TB,2023-09-25,2023,3,REG,0,Monday,19:15,19,1,1,away,TB,25,11,W,14,0,0,0,0,0,6.0,1,44,11,outdoors,90,4,Raymond James Stadium,,,0,2023,9,2
+2023_04_WAS_PHI,2023-10-01,2023,4,REG,0,Sunday,13:00,13,0,0,home,WAS,34,31,W,3,1,1,0,0,0,9.5,1,43,6,outdoors,,,Lincoln Financial Field,,,0,2023,10,1
+2023_05_PHI_LA,2023-10-08,2023,5,REG,0,Sunday,16:05,16,0,0,away,LA,23,14,W,9,0,0,0,0,0,3.5,1,50.5,7,dome,,,SoFi Stadium,,,0,2023,10,1
+2023_06_PHI_NYJ,2023-10-15,2023,6,REG,0,Sunday,16:25,16,0,0,away,NYJ,14,20,L,-6,0,0,0,0,0,6.5,1,43,7,outdoors,59,11,MetLife Stadium,,,0,2023,10,1
+2023_07_MIA_PHI,2023-10-22,2023,7,REG,0,Sunday,20:20,20,1,0,home,MIA,31,17,W,14,0,0,0,0,0,3.0,1,52,7,outdoors,55,17,Lincoln Financial Field,,,0,2023,10,1
+2023_08_PHI_WAS,2023-10-29,2023,8,REG,0,Sunday,13:00,13,0,0,away,WAS,38,31,W,7,0,1,0,0,0,7.0,1,42.5,7,outdoors,69,4,FedExField,,,0,2023,10,1
+2023_09_DAL_PHI,2023-11-05,2023,9,REG,0,Sunday,16:25,16,0,0,home,DAL,28,23,W,5,0,1,1,0,0,3.5,1,46.5,7,outdoors,64,6,Lincoln Financial Field,,,0,2023,11,1
+2023_11_PHI_KC,2023-11-20,2023,11,REG,0,Monday,20:15,20,1,1,away,KC,21,17,W,4,0,0,0,0,0,-2.5,0,46,15,outdoors,45,12,GEHA Field at Arrowhead Stadium,,,0,2023,11,2
+2023_12_BUF_PHI,2023-11-26,2023,12,REG,0,Sunday,16:25,16,0,0,home,BUF,37,34,W,3,1,0,0,0,0,2.5,1,49,6,outdoors,47,6,Lincoln Financial Field,,,0,2023,11,1
+2023_13_SF_PHI,2023-12-03,2023,13,REG,0,Sunday,16:25,16,0,0,home,SF,19,42,L,-23,0,0,0,0,0,-3.0,0,46.5,7,outdoors,52,44,Lincoln Financial Field,,,0,2023,12,1
+2023_14_PHI_DAL,2023-12-10,2023,14,REG,0,Sunday,20:20,20,1,0,away,DAL,13,33,L,-20,0,1,1,0,0,-3.5,0,52.5,7,closed,,,AT&T Stadium,,,0,2023,12,1
+2023_15_PHI_SEA,2023-12-18,2023,15,REG,0,Monday,20:15,20,1,1,away,SEA,17,20,L,-3,0,0,0,0,0,5.0,1,46,8,outdoors,46,2,Lumen Field,,,0,2023,12,2
+2023_16_NYG_PHI,2023-12-25,2023,16,REG,0,Monday,16:30,16,0,1,home,NYG,33,25,W,8,0,1,0,1,0,14.0,1,41,7,outdoors,51,5,Lincoln Financial Field,,,0,2023,12,2
+2023_17_ARI_PHI,2023-12-31,2023,17,REG,0,Sunday,13:00,13,0,0,home,ARI,31,35,L,-4,0,0,0,0,0,12.0,1,48,6,outdoors,45,9,Lincoln Financial Field,,,0,2023,12,1
+2023_18_PHI_NYG,2024-01-07,2023,18,REG,0,Sunday,16:25,16,0,0,away,NYG,10,27,L,-17,0,1,0,1,0,4.5,1,43,7,outdoors,36,12,MetLife Stadium,,,0,2024,1,1
+2023_19_PHI_TB,2024-01-15,2023,19,WC,1,Monday,20:00,20,1,1,away,TB,9,32,L,-23,0,0,0,0,0,2.5,1,43,8,outdoors,65,2,Raymond James Stadium,,,0,2024,1,2
+2024_01_GB_PHI,2024-09-06,2024,1,REG,0,Friday,20:15,20,1,1,neutral,GB,34,29,W,5,0,0,0,0,0,2.0,1,49.5,7,outdoors,,,Arena Corinthians,,,0,2024,9,6
+2024_02_ATL_PHI,2024-09-16,2024,2,REG,0,Monday,20:15,20,1,1,home,ATL,21,22,L,-1,0,0,0,0,0,5.5,1,46.5,10,outdoors,71,9,Lincoln Financial Field,,,0,2024,9,2
+2024_03_PHI_NO,2024-09-22,2024,3,REG,0,Sunday,13:00,13,0,0,away,NO,15,12,W,3,0,0,0,0,0,-2.5,0,49,6,dome,,,Mercedes-Benz Superdome,,,0,2024,9,1
+2024_04_PHI_TB,2024-09-29,2024,4,REG,0,Sunday,13:00,13,0,0,away,TB,16,33,L,-17,0,0,0,0,0,1.0,1,42,7,outdoors,88,9,Raymond James Stadium,,,0,2024,9,1
+2024_06_CLE_PHI,2024-10-13,2024,6,REG,0,Sunday,13:00,13,0,0,home,CLE,20,16,W,4,0,0,0,0,0,8.0,1,42,14,outdoors,82,10,Lincoln Financial Field,,,0,2024,10,1
+2024_07_PHI_NYG,2024-10-20,2024,7,REG,0,Sunday,13:00,13,0,0,away,NYG,28,3,W,25,0,1,0,1,0,3.0,1,42,7,outdoors,71,4,MetLife Stadium,,,0,2024,10,1
+2024_08_PHI_CIN,2024-10-27,2024,8,REG,0,Sunday,13:00,13,0,0,away,CIN,37,17,W,20,0,0,0,0,0,-2.5,0,47.5,7,outdoors,59,6,Paycor Stadium,,,0,2024,10,1
+2024_09_JAX_PHI,2024-11-03,2024,9,REG,0,Sunday,16:05,16,0,0,home,JAX,28,23,W,5,0,0,0,0,0,7.5,1,46,7,outdoors,57,6,Lincoln Financial Field,,,0,2024,11,1
+2024_10_PHI_DAL,2024-11-10,2024,10,REG,0,Sunday,16:25,16,0,0,away,DAL,34,6,W,28,0,1,1,0,0,7.5,1,44.5,7,closed,,,AT&T Stadium,,,0,2024,11,1
+2024_11_WAS_PHI,2024-11-14,2024,11,REG,0,Thursday,20:15,20,1,1,home,WAS,26,18,W,8,0,1,0,0,0,4.5,1,49.5,4,outdoors,46,9,Lincoln Financial Field,,,0,2024,11,5
+2024_12_PHI_LA,2024-11-24,2024,12,REG,0,Sunday,20:20,20,1,0,away,LA,37,20,W,17,0,0,0,0,0,3.0,1,49,10,dome,,,SoFi Stadium,,,0,2024,11,1
+2024_13_PHI_BAL,2024-12-01,2024,13,REG,0,Sunday,16:25,16,0,0,away,BAL,24,19,W,5,0,0,0,0,0,-3.0,0,50,7,outdoors,41,7,M&T Bank Stadium,,,0,2024,12,1
+2024_14_CAR_PHI,2024-12-08,2024,14,REG,0,Sunday,13:00,13,0,0,home,CAR,22,16,W,6,0,0,0,0,0,14.0,1,44.5,7,outdoors,55,16,Lincoln Financial Field,,,0,2024,12,1
+2024_15_PIT_PHI,2024-12-15,2024,15,REG,0,Sunday,16:25,16,0,0,home,PIT,27,13,W,14,0,0,0,0,0,5.5,1,43,7,outdoors,37,5,Lincoln Financial Field,,,0,2024,12,1
+2024_16_PHI_WAS,2024-12-22,2024,16,REG,0,Sunday,13:00,13,0,0,away,WAS,33,36,L,-3,0,1,0,0,0,4.0,1,47,7,outdoors,32,8,FedExField,,,0,2024,12,1
+2024_17_DAL_PHI,2024-12-29,2024,17,REG,0,Sunday,13:00,13,0,0,home,DAL,41,7,W,34,0,1,1,0,0,7.5,1,37.5,7,outdoors,62,10,Lincoln Financial Field,,,0,2024,12,1
