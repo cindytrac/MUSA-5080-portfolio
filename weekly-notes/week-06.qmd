@@ -3,3 +3,9 @@ title: "Week 6/7"
 description: ""
 date: 2026-10-15
 ---
+
+What We Did
+
+<!-- CHANGE THIS: replace with your own notes -->
+
+feature engineering, interpreting predictors (logged, squared, categorical, interaction, fixed effects)

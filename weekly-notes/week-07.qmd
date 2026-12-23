@@ -9,9 +9,7 @@ editor:
 
 ## What We Did
 
-First blue-book quiz. dpylr and using a pipe to string functions
-together. Census data - the good (tidyverse!), the bad (ACS 1-year
-survey), and the not-with-us-any-longer (ACS 5-year survey).
+reading logged predictor, spatial lag, moran's I, buffer count and kNN distance
 
 ## Key Concepts
 

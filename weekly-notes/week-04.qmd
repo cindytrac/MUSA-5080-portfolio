@@ -4,3 +4,8 @@ description: ""
 date: 2026-09-18
 ---
 
+What We Did
+
+<!-- CHANGE THIS: replace with your own notes -->
+
+the spatial part, crs, state planes, more functions

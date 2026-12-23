@@ -3,3 +3,8 @@ title: "Week 5"
 description: ""
 date: 2026-09-25
 ---
+What We Did
+
+<!-- CHANGE THIS: replace with your own notes -->
+
+intro to machine learning - fit vs. prediction, cross validation, k-folds, overfitting, picking features

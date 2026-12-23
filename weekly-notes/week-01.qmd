@@ -1,6 +1,6 @@
 ---
 title: "Week 1: Getting Set Up"
-description: "First impressions, and getting the workflow running."
+description: "first impressions, getting the workflow running"
 date: 2026-08-28
 ---
 

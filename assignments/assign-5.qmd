@@ -1,5 +1,5 @@
 ---
-title: "Assignment 5: House Price Prediction, Chicago"
+title: "Assignment 5 - House Price Prediction, Chicago"
 subtitle: "MUSA 5080 · Team assignment"
 author: "Team STEM Divas: Lauryn Chan, Gil Rezin, Carenna Thompson, Cindy Trac"
 date: last-modified
