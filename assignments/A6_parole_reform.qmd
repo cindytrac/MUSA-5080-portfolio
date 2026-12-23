@@ -2,7 +2,7 @@
 title: "Assignment 6 - Parole Reform"
 subtitle: "MUSA 5080 · Fall 2026"
 author: "Cindy Trac"
-date: today
+date: 11/25/26
 format:
   html:
     code-fold: show
