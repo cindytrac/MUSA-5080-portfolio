@@ -9,6 +9,4 @@ listing:
   sort-ui: false
   filter-ui: false
 ---
-
-Completed assignments for MUSA 5080. New assignments appear here automatically
-once you add the `.qmd` file to this folder and render.
+Completed assignments for MUSA 5080. 

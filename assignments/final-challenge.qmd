@@ -1,7 +1,7 @@
 ---
-title: "Go Birds, No Swerves!"
+title: "Final Challenge - Go Birds, No Swerves!"
 subtitle: "Using a Negative Binomial model to predict traffic crashes on Philadelphia Eagles game days"
-
+date: 2026-12-11
 format:
   html:
     code-fold: show
